@@ -11,7 +11,6 @@
 
   <style>
     :root {
-      /* สีหลักจากโลโก้สภานักเรียนโรงเรียนสตรีสมุทรปราการ */
       --teal-950: #06332D;
       --teal-900: #0A4D44;
       --teal-800: #0E6358;
@@ -19,14 +18,11 @@
       --teal-100: #E6F3F1;
       --teal-50:  #F3F9F8;
 
-      /* สีทองอ่อนตัดขอบ & สีเน้นจากตราโรงเรียน */
       --gold-600: #A8843E;
       --gold-500: #C9A45C;
       --gold-300: #E5D1A4;
       --gold-100: #FAF5EA;
-      --lotus-accent: #C85A82;
 
-      /* พื้นหลังและตัวอักษร */
       --bg-page:  #F6F8F8;
       --surface:  #FFFFFF;
       --ink-900:  #102320;
@@ -42,11 +38,7 @@
       --shadow-lg: 0 20px 48px rgba(6, 51, 45, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
@@ -58,7 +50,6 @@
       flex-direction: column;
     }
 
-    /* แถบด้านบนสุด */
     .top-ribbon {
       background: var(--teal-950);
       color: #D9ECE9;
@@ -75,16 +66,9 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .top-ribbon a {
-      color: var(--gold-300);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .top-ribbon a:hover {
-      text-decoration: underline;
-    }
+    .top-ribbon a { color: var(--gold-300); text-decoration: none; font-weight: 500; }
+    .top-ribbon a:hover { text-decoration: underline; }
 
-    /* Header หลัก */
     .navbar {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -121,26 +105,10 @@
       object-fit: contain;
       box-shadow: var(--shadow-sm);
     }
-    .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--teal-900);
-      line-height: 1.25;
-    }
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--ink-500);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: var(--teal-900); line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--ink-500); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* ปุ่มมาตรฐาน */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -156,46 +124,17 @@
       transition: all 0.2s ease;
       text-decoration: none;
     }
-    .btn-teal {
-      background: var(--teal-900);
-      color: #FFFFFF;
-      border-color: var(--teal-900);
-      box-shadow: 0 3px 10px rgba(10, 77, 68, 0.18);
-    }
-    .btn-teal:hover {
-      background: var(--teal-800);
-      transform: translateY(-1px);
-    }
-    .btn-gold-outline {
-      background: #FFFFFF;
-      color: var(--teal-900);
-      border: 1.5px solid var(--gold-500);
-    }
-    .btn-gold-outline:hover {
-      background: var(--gold-100);
-    }
-    .btn-ghost {
-      background: var(--teal-50);
-      color: var(--teal-900);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover {
-      background: var(--teal-100);
-    }
-    .btn-danger {
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-    }
-    .btn-danger:hover {
-      background: #FEE2E2;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.82rem;
-    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-teal { background: var(--teal-900); color: #FFFFFF; border-color: var(--teal-900); box-shadow: 0 3px 10px rgba(10, 77, 68, 0.18); }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-800); transform: translateY(-1px); }
+    .btn-gold-outline { background: #FFFFFF; color: var(--teal-900); border: 1.5px solid var(--gold-500); }
+    .btn-gold-outline:hover:not(:disabled) { background: var(--gold-100); }
+    .btn-ghost { background: var(--teal-50); color: var(--teal-900); border: 1px solid var(--border); }
+    .btn-ghost:hover:not(:disabled) { background: var(--teal-100); }
+    .btn-danger { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
 
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, var(--teal-950) 0%, var(--teal-900) 60%, var(--teal-800) 100%);
       color: #FFFFFF;
@@ -236,41 +175,14 @@
       font-weight: 500;
       margin-bottom: 14px;
     }
-    .hero h1 {
-      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      color: #D5E8E5;
-      font-size: 0.96rem;
-      max-width: 600px;
-      margin-bottom: 20px;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn-hero-primary {
-      background: var(--gold-500);
-      color: var(--teal-950);
-      font-weight: 700;
-    }
-    .btn-hero-primary:hover {
-      background: #D6B46E;
-    }
-    .btn-hero-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-    .btn-hero-secondary:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+    .hero p { color: #D5E8E5; font-size: 0.96rem; max-width: 600px; margin-bottom: 20px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-primary { background: var(--gold-500); color: var(--teal-950); font-weight: 700; }
+    .btn-hero-primary:hover { background: #D6B46E; }
+    .btn-hero-secondary { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.2); }
 
-    /* กล่องสถิติความโปร่งใส */
     .stats-panel {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(201, 164, 92, 0.4);
@@ -278,49 +190,14 @@
       padding: 20px;
       backdrop-filter: blur(8px);
     }
-    .stats-title {
-      font-size: 0.85rem;
-      color: var(--gold-300);
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .stat-box {
-      background: rgba(6, 51, 45, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-      text-align: center;
-    }
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.2;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      color: #B9D6D2;
-      margin-top: 4px;
-    }
+    .stats-title { font-size: 0.85rem; color: var(--gold-300); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: rgba(6, 51, 45, 0.55); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 12px 10px; text-align: center; }
+    .stat-num { font-size: 1.45rem; font-weight: 700; color: #FFFFFF; line-height: 1.2; }
+    .stat-label { font-size: 0.75rem; color: #B9D6D2; margin-top: 4px; }
 
-    /* Main Container */
-    .container {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-      flex: 1;
-    }
+    .container { max-width: 1160px; width: 100%; margin: 0 auto; padding: 28px 20px 56px; flex: 1; }
 
-    /* แถบเมนูสลับมุมมอง */
     .view-tabs {
       display: flex;
       gap: 8px;
@@ -350,28 +227,12 @@
       gap: 8px;
       transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: var(--teal-900);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(10, 77, 68, 0.2);
-    }
-    .tab-btn:not(.active):hover {
-      background: var(--teal-50);
-      color: var(--teal-900);
-    }
+    .tab-btn.active { background: var(--teal-900); color: #FFFFFF; box-shadow: 0 2px 8px rgba(10, 77, 68, 0.2); }
+    .tab-btn:not(.active):hover { background: var(--teal-50); color: var(--teal-900); }
 
-    /* Card & Section */
-    .section-view {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-    .section-view.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .section-view { display: none; animation: fadeIn 0.25s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--surface);
@@ -382,9 +243,7 @@
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
     }
-    .card-gold {
-      border-top-color: var(--gold-500);
-    }
+    .card-gold { border-top-color: var(--gold-500); }
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -395,13 +254,31 @@
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--teal-900);
-      display: flex;
+    .card-title { font-size: 1.15rem; font-weight: 700; color: var(--teal-900); display: flex; align-items: center; gap: 10px; }
+
+    /* Live indicator */
+    .live-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #0F766E;
+      background: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
     }
 
     /* Announcement Cards */
@@ -421,37 +298,11 @@
       transition: transform 0.2s, box-shadow 0.2s;
       position: relative;
     }
-    .ann-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--gold-500);
-    }
-    .ann-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--ink-500);
-      margin-bottom: 8px;
-    }
-    .ann-tag {
-      background: var(--teal-100);
-      color: var(--teal-900);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .ann-card h3 {
-      font-size: 1.05rem;
-      color: var(--ink-900);
-      margin-bottom: 8px;
-    }
-    .ann-card p {
-      font-size: 0.9rem;
-      color: var(--ink-700);
-      white-space: pre-line;
-      margin-bottom: 12px;
-    }
+    .ann-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--gold-500); }
+    .ann-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--ink-500); margin-bottom: 8px; }
+    .ann-tag { background: var(--teal-100); color: var(--teal-900); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+    .ann-card h3 { font-size: 1.05rem; color: var(--ink-900); margin-bottom: 8px; }
+    .ann-card p { font-size: 0.9rem; color: var(--ink-700); white-space: pre-line; margin-bottom: 12px; }
     .ann-media {
       margin-top: 8px;
       border-radius: var(--radius-sm);
@@ -461,19 +312,13 @@
     }
     .ann-media img, .ann-media video {
       width: 100%;
-      max-height: 260px;
+      max-height: 280px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
     }
 
-    /* Report List */
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .report-item {
       border: 1px solid var(--border);
       border-left: 4px solid var(--teal-800);
@@ -487,49 +332,15 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .report-item.done {
-      border-left-color: #16A34A;
-      background: #FAFCFB;
-    }
-    .badge-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .badge-pending {
-      background: var(--gold-100);
-      color: var(--gold-600);
-      border: 1px solid var(--gold-300);
-    }
-    .badge-done {
-      background: #DCFCE7;
-      color: #15803D;
-      border: 1px solid #BBF7D0;
-    }
+    .report-item.done { border-left-color: #16A34A; background: #FAFCFB; }
+    .badge-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge-pending { background: var(--gold-100); color: var(--gold-600); border: 1px solid var(--gold-300); }
+    .badge-done { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
 
-    /* Form Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .form-group {
-      margin-bottom: 14px;
-    }
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink-900);
-      margin-bottom: 6px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink-900); margin-bottom: 6px; }
     input, select, textarea {
       width: 100%;
       padding: 10px 14px;
@@ -541,17 +352,9 @@
       background: #FFFFFF;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--teal-800);
-      box-shadow: 0 0 0 3px rgba(14, 99, 88, 0.12);
-    }
-    input[readonly] {
-      background: var(--teal-50);
-      color: var(--ink-700);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal-800); box-shadow: 0 0 0 3px rgba(14, 99, 88, 0.12); }
+    input[readonly] { background: var(--teal-50); color: var(--ink-700); }
 
-    /* User Status Pill */
     .user-pill {
       display: inline-flex;
       align-items: center;
@@ -565,7 +368,6 @@
       font-weight: 600;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -577,9 +379,7 @@
       padding: 18px;
       z-index: 999;
     }
-    .modal-backdrop.show {
-      display: flex;
-    }
+    .modal-backdrop.show { display: flex; }
     .modal-card {
       background: #FFFFFF;
       border: 2px solid var(--gold-500);
@@ -591,10 +391,7 @@
       box-shadow: var(--shadow-lg);
       animation: popIn 0.24s ease;
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
     .modal-x {
       position: absolute;
       top: 12px;
@@ -615,15 +412,8 @@
       background: #FFFFFF;
       margin-bottom: 16px;
     }
-    .welcome-photo img {
-      width: 100%;
-      max-height: 210px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-    }
+    .welcome-photo img { width: 100%; max-height: 210px; object-fit: contain; display: block; margin: 0 auto; }
 
-    /* ป็อปอัพแจ้งเตือนทำงานสำเร็จ (พื้นหลังเขียวน้ำทะเลเข้ม) */
     .toast-modal {
       background: var(--teal-900);
       color: #FFFFFF;
@@ -649,7 +439,6 @@
       margin-bottom: 12px;
     }
 
-    /* Footer */
     .footer {
       background: var(--teal-950);
       color: #D5E8E5;
@@ -658,22 +447,12 @@
       text-align: center;
       font-size: 0.86rem;
     }
-    .footer a {
-      color: var(--gold-300);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
+    .footer a { color: var(--gold-300); text-decoration: none; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
 
     @media (max-width: 820px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-inner { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -704,7 +483,7 @@
     </div>
   </div>
 
-  <!-- ป็อปอัพแจ้งเตือนสำเร็จ (เขียวน้ำทะเลเข้ม) -->
+  <!-- ป็อปอัพแจ้งเตือนสำเร็จ -->
   <div id="successPopup" class="modal-backdrop">
     <div class="toast-modal">
       <div class="toast-icon"><i class="fas fa-check"></i></div>
@@ -792,7 +571,6 @@
 
   <!-- Main Workspace -->
   <main class="container">
-    <!-- แถบเมนูนำทางหลัก -->
     <nav class="view-tabs" aria-label="เมนูหลัก">
       <button type="button" class="tab-btn active" data-target="homeView" onclick="switchView('homeView')">
         <i class="fas fa-newspaper"></i> ข่าวสารและประกาศ
@@ -808,18 +586,27 @@
       </button>
     </nav>
 
-    <!-- 1. หน้าข่าวสารและประกาศ -->
+    <!-- 1. หน้าข่าวสารและประกาศ (อัปเดตเรียลไทม์จาก Google Sheets) -->
     <section id="homeView" class="section-view active">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><i class="fas fa-bullhorn"></i> ประกาศและข่าวสารจากคณะกรรมการสภานักเรียน</h2>
-          <span style="font-size: 0.82rem; color: var(--ink-500);">ประชาสัมพันธ์อย่างเป็นทางการ</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="live-badge"><span class="live-dot"></span> ซิงค์เรียลไทม์</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
+              <i class="fas fa-rotate"></i> รีเฟรช
+            </button>
+          </div>
         </div>
-        <div id="announcementsList" class="announcement-grid"></div>
+        <div id="announcementsList" class="announcement-grid">
+          <p style="color: var(--ink-500); grid-column: 1/-1; text-align: center; padding: 24px;">
+            <i class="fas fa-spinner fa-spin"></i> กำลังโหลดประกาศล่าสุด...
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- 2. หน้ากระดานติดตามปัญหา (ซ่อนชื่อผู้แจ้ง) -->
+    <!-- 2. หน้ากระดานติดตามปัญหา -->
     <section id="reportsBoardView" class="section-view">
       <div class="card">
         <div class="card-header">
@@ -856,7 +643,6 @@
           <button type="button" id="btnShowRegister" class="btn btn-ghost" style="flex:1;" onclick="toggleStudentMode('register')">สมัครสมาชิกครั้งแรก</button>
         </div>
 
-        <!-- ฟอร์มเข้าสู่ระบบนักเรียน -->
         <form id="studentLoginForm">
           <div class="form-group">
             <label>รหัสนักเรียน (5 หลัก)</label>
@@ -871,7 +657,6 @@
           </button>
         </form>
 
-        <!-- ฟอร์มสมัครสมาชิกนักเรียน -->
         <form id="studentRegisterForm" style="display: none;">
           <div class="form-group">
             <label>รหัสนักเรียน (5 หลัก)</label>
@@ -965,7 +750,7 @@
           </div>
           <div class="form-group">
             <label>ชื่อ - นามสกุล (ตรงกับรายชื่อในระบบ)</label>
-            <input type="text" id="adminNameInput" placeholder="เช่น นายสุภาพ เรียบร้อย" required />
+            <input type="text" id="adminNameInput" placeholder="เช่น ปภาวิน วงศ์เพชร" required />
           </div>
           <div class="form-group">
             <label>รหัสผ่านแอดมิน</label>
@@ -996,7 +781,7 @@
         <!-- โพสต์ประกาศใหม่ -->
         <div style="background: var(--teal-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 22px;">
           <h3 style="color: var(--teal-900); font-size: 1.02rem; margin-bottom: 12px;">
-            <i class="fas fa-plus-circle"></i> เพิ่มประกาศ / ข่าวสารใหม่
+            <i class="fas fa-plus-circle"></i> เพิ่มประกาศ / ข่าวสารใหม่ (อัปเดตให้ทุกคนเห็นทันที)
           </h3>
           <form id="addAnnouncementForm">
             <div class="form-grid">
@@ -1017,18 +802,31 @@
                 <textarea id="annBodyInput" rows="3" placeholder="รายละเอียดข่าวสาร..." required></textarea>
               </div>
               <div class="form-group">
-                <label>เลือกรูป / วิดีโอ / เอกสารจากเครื่อง (แอปรูปภาพ)</label>
+                <label>เลือกรูป / วิดีโอ / เอกสารจากเครื่อง</label>
                 <input type="file" id="annFileInput" accept="image/*,video/*,.pdf,.doc,.docx" />
               </div>
               <div class="form-group">
                 <label>หรือวางลิงก์รูปภาพจากเว็บ (ถ้าไม่ได้เลือกไฟล์)</label>
-                <input type="url" id="annUrlInput" placeholder="https://... (รองรับทุกลิงก์รูปภาพและ Google Drive)" />
+                <input type="url" id="annUrlInput" placeholder="https://... (รองรับลิงก์รูปภาพและ Google Drive)" />
               </div>
             </div>
             <button type="submit" id="btnPublishAnn" class="btn btn-teal">
-              <i class="fas fa-paper-plane"></i> เผยแพร่ประกาศ
+              <i class="fas fa-paper-plane"></i> เผยแพร่ประกาศทันที
             </button>
           </form>
+        </div>
+
+        <!-- จัดการประกาศที่เผยแพร่อยู่ (สำหรับแอดมินลบได้ทันที) -->
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 style="color: var(--teal-900); font-size: 1.02rem;">
+              <i class="fas fa-bullhorn"></i> จัดการประกาศที่กำลังเผยแพร่
+            </h3>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
+              <i class="fas fa-rotate"></i> รีเฟรชรายการประกาศ
+            </button>
+          </div>
+          <div id="adminAnnouncementsContainer"></div>
         </div>
 
         <!-- จัดการรายการแจ้งปัญหาของนักเรียน -->
@@ -1093,13 +891,9 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // ตั้งค่า Web App URL จาก Google Apps Script ของคุณตรงนี้
-    // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxNOvsZFNZnmbHNYpR0FzybOzIYSaOBPn5hCnUwQrqIvE08o5gC_bT8KVI80CsXHpdS/exec";
     const USER_STORAGE_KEY = "streesp_current_user";
 
-    // รายชื่อคณะกรรมการแอดมินหลัก 10 คน (ตรวจสอบรหัสและชื่อตรงกัน 1:1)
     const CORE_ADMINS = [
       { id: "41300", name: "ปภาวิน วงศ์เพชร", pass: "admin41300", role: "คณะกรรมการสภานักเรียน" },
       { id: "39523", name: "ศุภารมย์ ลีลาขจรกุล", pass: "admin39523", role: "คณะกรรมการสภานักเรียน" },
@@ -1113,16 +907,31 @@
       { id: "39399", name: "ลภัสรดา สุดแสง", pass: "admin39399", role: "คณะกรรมการสภานักเรียน" }
     ];
 
-    // โหลดสถานะล็อกอินที่บันทึกไว้ (ถ้ามี) เพื่อไม่ให้รีเฟรชแล้วเด้งออก
     let currentUser = null;
     try {
       const savedUser = localStorage.getItem(USER_STORAGE_KEY);
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-      }
+      if (savedUser) currentUser = JSON.parse(savedUser);
     } catch (e) {
       currentUser = null;
     }
+
+    let allReports = [];
+    let allAnnouncements = [];
+    let deletedAnnIds = new Set(); // ป้องกันข้อมูลค้างระหว่างรอ Google Sheets อัปเดต
+    let currentFilter = "ALL";
+    let extraAdmins = [];
+
+    const DEFAULT_ANNOUNCEMENTS = [
+      {
+        id: "ANN-DEFAULT-1",
+        title: "เปิดใช้งานระบบรับเรื่องร้องเรียนและติดตามสถานะออนไลน์",
+        category: "ประชาสัมพันธ์",
+        date: "ธันวาคม 2569",
+        body: "นักเรียนโรงเรียนสตรีสมุทรปราการสามารถสมัครสมาชิกและยื่นเรื่องแจ้งปัญหาหรือข้อเสนอแนะได้ตลอด 24 ชั่วโมง โดยระบบจะปกปิดข้อมูลส่วนตัวของผู้แจ้งบนกระดานสาธารณะ",
+        mediaUrl: "",
+        mediaType: ""
+      }
+    ];
 
     function setCurrentUser(userObj) {
       currentUser = userObj;
@@ -1135,47 +944,21 @@
       renderAnnouncements();
     }
 
-    let allReports = [];
-    let currentFilter = "ALL";
-    let extraAdmins = [];
-
-    // ประกาศเริ่มต้น
-    const DEFAULT_ANNOUNCEMENTS = [
-      {
-        id: "ANN-1",
-        title: "เปิดใช้งานระบบรับเรื่องร้องเรียนและติดตามสถานะออนไลน์",
-        category: "ประชาสัมพันธ์",
-        date: "ธันวาคม 2569",
-        body: "นักเรียนโรงเรียนสตรีสมุทรปราการสามารถสมัครสมาชิกและยื่นเรื่องแจ้งปัญหาหรือข้อเสนอแนะได้ตลอด 24 ชั่วโมง โดยระบบจะปกปิดข้อมูลส่วนตัวของผู้แจ้งบนกระดานสาธารณะ",
-        mediaUrl: "",
-        mediaType: ""
-      },
-      {
-        id: "ANN-2",
-        title: "ช่องทางติดต่อและรับฟังความคิดเห็นสภานักเรียน",
-        category: "กิจกรรมนักเรียน",
-        date: "ธันวาคม 2569",
-        body: "ติดตามข่าวสารกิจกรรมโครงการต่างๆ ของสภานักเรียนได้ผ่านหน้าเว็บไซต์นี้ และสามารถตรวจสอบความคืบหน้าการแก้ไขปัญหาได้ในเมนู 'กระดานติดตามปัญหา'",
-        mediaUrl: "",
-        mediaType: ""
-      }
-    ];
-
     // =========================================================================
-    // ฟังก์ชันช่วยจัดการรูปภาพให้แสดงผลได้แน่นอนทั้งจากเครื่องและทุกลิงก์ URL
+    // 1. จัดการลิงก์รูปภาพและย่อขนาดภาพสำหรับอัปโหลดไว + แสดงผลทันที
     // =========================================================================
     function normalizeDirectImageUrl(url) {
       if (!url) return "";
       const cleanUrl = url.trim();
-      // แปลงลิงก์ Google Drive ทุกรูปแบบให้เป็นลิงก์แสดงภาพโดยตรง
+      if (cleanUrl.startsWith("data:image/")) return cleanUrl;
       const driveMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (cleanUrl.includes("drive.google.com") && driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
       }
       return cleanUrl;
     }
 
-    function createCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+    function createCompressedDataUrl(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (event) => {
@@ -1203,12 +986,9 @@
     }
 
     // =========================================================================
-    // ฟังก์ชันเชื่อมต่อ Google Apps Script (ส่งแบบ text/plain เพื่อเลี่ยงปัญหา CORS)
+    // 2. เชื่อมต่อ Google Apps Script (ป้องกัน Browser Cache ด้วย timestamp)
     // =========================================================================
     async function callAppsScriptPost(payload) {
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-        throw new Error("ยังไม่ได้ใส่ลิงก์ GOOGLE_SCRIPT_URL ในโค้ด");
-      }
       const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1218,15 +998,15 @@
     }
 
     async function callAppsScriptGet(action) {
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-        return { status: "offline", data: [] };
-      }
-      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=${encodeURIComponent(action)}`);
+      const cacheBuster = Date.now();
+      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=${encodeURIComponent(action)}&_t=${cacheBuster}`, {
+        cache: "no-store"
+      });
       return await res.json();
     }
 
     // =========================================================================
-    // ป็อปอัพต้อนรับ & ป็อปอัพแจ้งเตือนสำเร็จ
+    // 3. ป็อปอัพต้อนรับ & ป็อปอัพแจ้งเตือนสำเร็จ
     // =========================================================================
     document.getElementById("welcomeEnterBtn").addEventListener("click", () => {
       document.getElementById("welcomePopup").classList.remove("show");
@@ -1245,7 +1025,7 @@
     }
 
     // =========================================================================
-    // การสลับหน้าและการแสดงผล UI ตามสิทธิ์ผู้ใช้
+    // 4. การนำทางและการแสดงผล Navbar
     // =========================================================================
     function switchView(viewId) {
       document.querySelectorAll(".section-view").forEach(el => el.classList.remove("active"));
@@ -1302,7 +1082,6 @@
       }
     }
 
-    // ล้างค่าเฉพาะตอนกดปุ่มออกจากระบบเท่านั้น
     function logoutAll() {
       setCurrentUser(null);
       switchView("homeView");
@@ -1310,7 +1089,215 @@
     }
 
     // =========================================================================
-    // ระบบสมัครสมาชิก & เข้าสู่ระบบนักเรียน
+    // 5. ระบบประกาศแบบเรียลไทม์ (ซิงค์ Google Sheets + อัปเดตหน้าจอทันที)
+    // =========================================================================
+    async function fetchAnnouncementsFromSheet(showToast = false) {
+      try {
+        const res = await callAppsScriptGet("getAnnouncements");
+        if (res.status === "success" && Array.isArray(res.data)) {
+          // กรองรายการที่แอดมินเพิ่งกดลบออกไปแล้วออก (ป้องกันข้อมูลค้างระหว่างกำลังบันทึก)
+          const cleanCloudList = res.data.filter(item => !deletedAnnIds.has(item.id));
+          allAnnouncements = cleanCloudList.length > 0 ? cleanCloudList : DEFAULT_ANNOUNCEMENTS;
+          renderAnnouncements();
+          if (showToast) {
+            showSuccessPopup("อัปเดตข้อมูลแล้ว", "ดึงข้อมูลประกาศล่าสุดเรียบร้อยแล้ว");
+          }
+        }
+      } catch (err) {
+        console.warn("ไม่สามารถโหลดประกาศจากเซิร์ฟเวอร์ได้:", err);
+        if (allAnnouncements.length === 0) {
+          allAnnouncements = DEFAULT_ANNOUNCEMENTS;
+          renderAnnouncements();
+        }
+      }
+    }
+
+    function renderAnnouncements() {
+      const container = document.getElementById("announcementsList");
+      const adminContainer = document.getElementById("adminAnnouncementsContainer");
+      const isAdmin = currentUser && currentUser.type === "admin";
+      const list = allAnnouncements.length > 0 ? allAnnouncements : DEFAULT_ANNOUNCEMENTS;
+
+      container.innerHTML = list.map(ann => {
+        const safeCategory = ann.category || "ประชาสัมพันธ์";
+        const safeDate = ann.date || "";
+        const safeTitle = ann.title || "";
+        const safeBody = ann.body || "";
+
+        let mediaHtml = "";
+        if (ann.mediaUrl || ann.fallbackDataUrl) {
+          const primarySrc = normalizeDirectImageUrl(ann.mediaUrl) || ann.fallbackDataUrl;
+          const fallbackSrc = ann.fallbackDataUrl || "";
+
+          if (!ann.mediaType || ann.mediaType.startsWith("image/")) {
+            const onErrAttr = fallbackSrc && fallbackSrc !== primarySrc
+              ? `onerror="this.onerror=null; this.src='${fallbackSrc}';"`
+              : `onerror="this.parentElement.style.display='none';"`;
+            mediaHtml = `<div class="ann-media"><img src="${primarySrc}" alt="${safeTitle}" loading="lazy" ${onErrAttr}></div>`;
+          } else if (ann.mediaType.startsWith("video/")) {
+            mediaHtml = `<div class="ann-media"><video controls src="${primarySrc}"></video></div>`;
+          } else {
+            mediaHtml = `<div style="margin-top:10px;"><a href="${primarySrc}" target="_blank" class="btn btn-gold-outline btn-sm"><i class="fas fa-paperclip"></i> เปิดดูไฟล์แนบ</a></div>`;
+          }
+        }
+
+        return `
+          <article class="ann-card" id="card-${ann.id}">
+            <div>
+              <div class="ann-meta">
+                <span class="ann-tag">${safeCategory}</span>
+                <span>${safeDate}</span>
+              </div>
+              <h3>${safeTitle}</h3>
+              <p>${safeBody}</p>
+              ${mediaHtml}
+            </div>
+            ${isAdmin && ann.id !== "ANN-DEFAULT-1" ? `
+              <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); text-align: right;">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${ann.id}')">
+                  <i class="fas fa-trash"></i> ลบประกาศถาวร
+                </button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join("");
+
+      // แสดงรายการประกาศในหน้าศูนย์จัดการแอดมินด้วย เพื่อให้แอดมินกดลบได้สะดวก
+      if (adminContainer) {
+        const manageable = list.filter(a => a.id !== "ANN-DEFAULT-1");
+        if (manageable.length === 0) {
+          adminContainer.innerHTML = `<p style="color: var(--ink-500); font-size: 0.88rem; padding: 10px;">ยังไม่มีประกาศที่สร้างโดยแอดมิน</p>`;
+        } else {
+          adminContainer.innerHTML = manageable.map(ann => `
+            <div class="report-item" style="align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">[${ann.category}] • ${ann.date}</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--ink-900);">${ann.title}</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${ann.id}')">
+                <i class="fas fa-trash"></i> ลบประกาศ
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    // ลบประกาศ: ลบออกจากหน้าจอทันที (0 วินาที) และสั่งลบใน Google Sheets ถาวร
+    async function deleteAnnouncement(annId) {
+      if (!confirm("ยืนยันการลบประกาศนี้ออกจากเว็บไซต์ถาวรใช่หรือไม่?")) return;
+
+      deletedAnnIds.add(annId);
+      allAnnouncements = allAnnouncements.filter(a => a.id !== annId);
+      renderAnnouncements();
+
+      try {
+        const res = await callAppsScriptPost({
+          action: "deleteAnnouncement",
+          annId: annId
+        });
+        if (res.status === "success") {
+          showSuccessPopup("ลบประกาศสำเร็จ", "นำประกาศออกจากระบบถาวรเรียบร้อยแล้ว");
+          await fetchAnnouncementsFromSheet(false);
+        } else {
+          alert("แจ้งเตือน: " + (res.message || "ไม่สามารถลบข้อมูลบนเซิร์ฟเวอร์ได้"));
+        }
+      } catch (err) {
+        alert("เกิดข้อผิดพลาดในการเชื่อมต่อเพื่อลบประกาศ: " + err.message);
+      }
+    }
+
+    // โพสต์ประกาศใหม่: อัปโหลดรูป + แสดงผลบนหน้าเว็บทันที + บันทึกลง Google Sheets
+    document.getElementById("addAnnouncementForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnPublishAnn");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังอัปโหลดและเผยแพร่...';
+
+      try {
+        const title = document.getElementById("annTitleInput").value.trim();
+        const category = document.getElementById("annCategoryInput").value || "ประชาสัมพันธ์";
+        const body = document.getElementById("annBodyInput").value.trim();
+        const fileInput = document.getElementById("annFileInput");
+        const urlInput = document.getElementById("annUrlInput").value.trim();
+
+        let mediaUrl = "";
+        let mediaType = "";
+        let fallbackDataUrl = "";
+
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          mediaType = file.type;
+
+          if (file.type.startsWith("image/")) {
+            fallbackDataUrl = await createCompressedDataUrl(file, 850, 0.72);
+          }
+
+          const base64Data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(",")[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+
+          const uploadRes = await callAppsScriptPost({
+            action: "uploadAnnouncementFile",
+            fileName: file.name,
+            mimeType: file.type,
+            base64Data
+          });
+
+          if (uploadRes.status === "success") {
+            mediaUrl = file.type.startsWith("image/")
+              ? (uploadRes.directUrl || fallbackDataUrl)
+              : (uploadRes.viewUrl || uploadRes.directUrl);
+          } else {
+            mediaUrl = fallbackDataUrl;
+          }
+        } else if (urlInput) {
+          mediaUrl = normalizeDirectImageUrl(urlInput);
+          mediaType = "image/url";
+        }
+
+        const newAnn = {
+          id: "ANN-" + Date.now(),
+          title,
+          category,
+          date: new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }),
+          body,
+          mediaUrl,
+          mediaType,
+          fallbackDataUrl
+        };
+
+        // 1. แสดงบนหน้าจอทันที (โพสต์ปุ๊บขึ้นปั๊บ)
+        allAnnouncements = [newAnn, ...allAnnouncements.filter(a => a.id !== "ANN-DEFAULT-1")];
+        renderAnnouncements();
+
+        // 2. บันทึกลง Google Sheets เพื่อให้ทุกเครื่องเห็นตรงกันแบบเรียลไทม์
+        const saveRes = await callAppsScriptPost({
+          action: "addAnnouncement",
+          ...newAnn
+        });
+
+        if (saveRes.status === "success") {
+          document.getElementById("addAnnouncementForm").reset();
+          showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสารและรูปภาพขึ้นหน้าเว็บไซต์เรียบร้อยแล้ว");
+          switchView("homeView");
+        } else {
+          alert("ไม่สามารถบันทึกประกาศลง Google Sheets ได้: " + (saveRes.message || ""));
+        }
+      } catch (err) {
+        alert("เกิดข้อผิดพลาดในการเผยแพร่ประกาศ: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> เผยแพร่ประกาศทันที';
+      }
+    });
+
+    // =========================================================================
+    // 6. ระบบสมาชิกนักเรียน แจ้งปัญหา และแอดมิน
     // =========================================================================
     function toggleStudentMode(mode) {
       const loginForm = document.getElementById("studentLoginForm");
@@ -1339,21 +1326,13 @@
       const password = document.getElementById("regStudentPass").value;
 
       try {
-        const result = await callAppsScriptPost({
-          action: "registerStudent",
-          studentId,
-          fullName,
-          classroom,
-          password
-        });
-
+        const result = await callAppsScriptPost({ action: "registerStudent", studentId, fullName, classroom, password });
         if (result.status === "exists") {
           alert("รหัสนักเรียนนี้ลงทะเบียนในระบบแล้ว กรุณาเข้าสู่ระบบ");
           toggleStudentMode("login");
           document.getElementById("loginStudentId").value = studentId;
           return;
         }
-
         if (result.status === "success") {
           setCurrentUser({ type: "student", id: studentId, name: fullName, classroom });
           showSuccessPopup("ลงทะเบียนสำเร็จ", "บันทึกข้อมูลนักเรียนเรียบร้อยแล้ว พร้อมยื่นเรื่องแจ้งปัญหาได้ทันที");
@@ -1372,32 +1351,19 @@
       const password = document.getElementById("loginStudentPass").value;
 
       try {
-        const result = await callAppsScriptPost({
-          action: "loginStudent",
-          studentId,
-          password
-        });
-
+        const result = await callAppsScriptPost({ action: "loginStudent", studentId, password });
         if (result.status === "success" && result.user) {
-          setCurrentUser({
-            type: "student",
-            id: result.user.studentId,
-            name: result.user.fullName,
-            classroom: result.user.classroom
-          });
+          setCurrentUser({ type: "student", id: result.user.studentId, name: result.user.fullName, classroom: result.user.classroom });
           showSuccessPopup("เข้าสู่ระบบสำเร็จ", `ยินดีต้อนรับ ${result.user.fullName}`);
           handleReportNav();
         } else {
-          alert(result.message || "ไม่พบข้อมูลในระบบ หรือรหัสผ่านไม่ถูกต้อง กรุณาสมัครสมาชิกก่อน");
+          alert(result.message || "ไม่พบข้อมูลในระบบ หรือรหัสผ่านไม่ถูกต้อง");
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets: " + err.message);
       }
     });
 
-    // =========================================================================
-    // การส่งเรื่องแจ้งปัญหา และแสดงผลบนกระดาน
-    // =========================================================================
     document.getElementById("issueReportForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser || currentUser.type !== "student") return;
@@ -1459,11 +1425,8 @@
       document.getElementById("statPending").textContent = pending;
       document.getElementById("statDone").textContent = done;
 
-      // 1. กระดานสาธารณะ (ซ่อนชื่อและรหัสนักเรียน)
       const publicBox = document.getElementById("publicReportsContainer");
-      const filtered = currentFilter === "ALL"
-        ? allReports
-        : allReports.filter(r => r.status === currentFilter);
+      const filtered = currentFilter === "ALL" ? allReports : allReports.filter(r => r.status === currentFilter);
 
       if (filtered.length === 0) {
         publicBox.innerHTML = `<p style="color: var(--ink-500); text-align: center; padding: 24px;">ยังไม่มีรายการในหมวดหมู่นี้</p>`;
@@ -1493,7 +1456,6 @@
         }).join("");
       }
 
-      // 2. กระดานแอดมิน (เห็นข้อมูลผู้แจ้งครบ + ปุ่มเสร็จสิ้น/ลบ)
       const adminBox = document.getElementById("adminReportsContainer");
       if (allReports.length === 0) {
         adminBox.innerHTML = `<p style="color: var(--ink-500); text-align: center; padding: 18px;">ยังไม่มีเรื่องร้องเรียนในระบบ</p>`;
@@ -1522,15 +1484,10 @@
       }
     }
 
-    // =========================================================================
-    // ระบบแอดมิน: เข้าสู่ระบบ, อัปเดตสถานะ, ลบรายการ, เพิ่มแอดมิน, โพสต์ประกาศ
-    // =========================================================================
     async function loadExtraAdmins() {
       try {
         const res = await callAppsScriptGet("getAdmins");
-        if (res.status === "success" && Array.isArray(res.data)) {
-          extraAdmins = res.data;
-        }
+        if (res.status === "success" && Array.isArray(res.data)) extraAdmins = res.data;
       } catch (e) {
         console.warn(e);
       }
@@ -1544,26 +1501,14 @@
 
       await loadExtraAdmins();
 
-      // ตรวจสอบแอดมินหลัก 10 คน (รหัสและชื่อต้องตรงกัน 1:1)
-      const matchedCore = CORE_ADMINS.find(
-        a => a.id === inputId && a.name === inputName && a.pass === inputPass
-      );
-
-      // ตรวจสอบแอดมินที่เพิ่มใหม่จากชีท Admins
-      const matchedExtra = extraAdmins.find(
-        a => (a.studentId === inputId || a.studentId === "-") && a.fullName === inputName && a.password === inputPass
-      );
+      const matchedCore = CORE_ADMINS.find(a => a.id === inputId && a.name === inputName && a.pass === inputPass);
+      const matchedExtra = extraAdmins.find(a => (a.studentId === inputId || a.studentId === "-") && a.fullName === inputName && a.password === inputPass);
 
       if (matchedCore || matchedExtra) {
         const adminData = matchedCore || matchedExtra;
-        setCurrentUser({
-          type: "admin",
-          id: inputId,
-          name: inputName,
-          role: adminData.role
-        });
+        setCurrentUser({ type: "admin", id: inputId, name: inputName, role: adminData.role });
         showSuccessPopup("เข้าสู่ระบบแอดมินสำเร็จ", `ยินดีต้อนรับ ${inputName}`);
-        await fetchReportsFromSheet();
+        await Promise.all([fetchReportsFromSheet(), fetchAnnouncementsFromSheet(false)]);
         switchView("adminPanelView");
       } else {
         alert("รหัสประจำตัว ชื่อ-นามสกุล หรือรหัสผ่านไม่ตรงกับรายชื่อคณะกรรมการ");
@@ -1612,14 +1557,7 @@
       const password = document.getElementById("newAdminPass").value;
 
       try {
-        const res = await callAppsScriptPost({
-          action: "addAdmin",
-          role,
-          studentId,
-          fullName,
-          classroom,
-          password
-        });
+        const res = await callAppsScriptPost({ action: "addAdmin", role, studentId, fullName, classroom, password });
         if (res.status === "success") {
           document.getElementById("addAdminForm").reset();
           toggleNewAdminFields();
@@ -1631,175 +1569,23 @@
     });
 
     // =========================================================================
-    // ระบบจัดการข่าวสารและประกาศ (รองรับไฟล์จากเครื่อง + ทุกลิงก์ + Fallback รูปภาพ)
+    // 7. เริ่มต้นโหลดข้อมูล + ซิงค์เรียลไทม์อัตโนมัติทุก 8 วินาที
     // =========================================================================
-    function getSavedAnnouncements() {
-      const saved = localStorage.getItem("streesp_announcements");
-      return saved ? JSON.parse(saved) : DEFAULT_ANNOUNCEMENTS;
-    }
-
-    function saveAnnouncements(list) {
-      try {
-        localStorage.setItem("streesp_announcements", JSON.stringify(list));
-      } catch (e) {
-        // กรณีพื้นที่เต็ม ให้ตัด fallbackDataUrl ของรายการเก่าออก
-        const trimmed = list.map((item, idx) => idx === 0 ? item : { ...item, fallbackDataUrl: "" });
-        localStorage.setItem("streesp_announcements", JSON.stringify(trimmed));
-      }
-      renderAnnouncements();
-    }
-
-    function deleteAnnouncement(annId) {
-      if (!confirm("ต้องการลบประกาศนี้ใช่หรือไม่?")) return;
-      const updated = getSavedAnnouncements().filter(a => a.id !== annId);
-      saveAnnouncements(updated);
-      showSuccessPopup("ลบประกาศแล้ว", "นำประกาศออกจากหน้าเว็บไซต์เรียบร้อยแล้ว");
-    }
-
-    function renderAnnouncements() {
-      const list = getSavedAnnouncements();
-      const container = document.getElementById("announcementsList");
-      const isAdmin = currentUser && currentUser.type === "admin";
-
-      container.innerHTML = list.map(ann => {
-        const safeCategory = ann.category || "ประชาสัมพันธ์";
-        const safeDate = ann.date || "";
-        const safeTitle = ann.title || "";
-        const safeBody = ann.body || "";
-
-        let mediaHtml = "";
-        if (ann.mediaUrl || ann.fallbackDataUrl) {
-          const primarySrc = normalizeDirectImageUrl(ann.mediaUrl) || ann.fallbackDataUrl;
-          const fallbackSrc = ann.fallbackDataUrl || "";
-
-          if (!ann.mediaType || ann.mediaType.startsWith("image/")) {
-            const onErrAttr = fallbackSrc && fallbackSrc !== primarySrc
-              ? `onerror="this.onerror=null; this.src='${fallbackSrc}';"`
-              : `onerror="this.parentElement.style.display='none';"`;
-            mediaHtml = `<div class="ann-media"><img src="${primarySrc}" alt="${safeTitle}" ${onErrAttr}></div>`;
-          } else if (ann.mediaType.startsWith("video/")) {
-            mediaHtml = `<div class="ann-media"><video controls src="${primarySrc}"></video></div>`;
-          } else {
-            mediaHtml = `<div style="margin-top:10px;"><a href="${primarySrc}" target="_blank" class="btn btn-gold-outline btn-sm"><i class="fas fa-paperclip"></i> เปิดดูไฟล์แนบ</a></div>`;
-          }
-        }
-
-        return `
-          <article class="ann-card">
-            <div>
-              <div class="ann-meta">
-                <span class="ann-tag">${safeCategory}</span>
-                <span>${safeDate}</span>
-              </div>
-              <h3>${safeTitle}</h3>
-              <p>${safeBody}</p>
-              ${mediaHtml}
-            </div>
-            ${isAdmin ? `
-              <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); text-align: right;">
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${ann.id}')">
-                  <i class="fas fa-trash"></i> ลบประกาศ
-                </button>
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("addAnnouncementForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnPublishAnn");
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังเผยแพร่...';
-
-      try {
-        const title = document.getElementById("annTitleInput").value.trim();
-        const category = document.getElementById("annCategoryInput").value || "ประชาสัมพันธ์";
-        const body = document.getElementById("annBodyInput").value.trim();
-        const fileInput = document.getElementById("annFileInput");
-        const urlInput = document.getElementById("annUrlInput").value.trim();
-
-        let mediaUrl = "";
-        let mediaType = "";
-        let fallbackDataUrl = "";
-
-        if (fileInput.files && fileInput.files[0]) {
-          const file = fileInput.files[0];
-          mediaType = file.type;
-
-          // หากเป็นรูปภาพ ให้สร้างฉบับย่อสำรองไว้ทันทีเพื่อให้แสดงผลได้ชัวร์ 100%
-          if (file.type.startsWith("image/")) {
-            fallbackDataUrl = await createCompressedDataUrl(file);
-          }
-
-          const base64Data = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result.split(",")[1]);
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-          });
-
-          try {
-            const uploadRes = await callAppsScriptPost({
-              action: "uploadAnnouncementFile",
-              fileName: file.name,
-              mimeType: file.type,
-              base64Data
-            });
-
-            if (uploadRes.status === "success") {
-              if (file.type.startsWith("image/")) {
-                mediaUrl = normalizeDirectImageUrl(uploadRes.directUrl || uploadRes.viewUrl) || fallbackDataUrl;
-              } else {
-                mediaUrl = uploadRes.viewUrl || uploadRes.directUrl;
-              }
-            } else if (fallbackDataUrl) {
-              mediaUrl = fallbackDataUrl;
-            }
-          } catch (uploadErr) {
-            if (fallbackDataUrl) {
-              mediaUrl = fallbackDataUrl;
-            } else {
-              throw uploadErr;
-            }
-          }
-        } else if (urlInput) {
-          mediaUrl = normalizeDirectImageUrl(urlInput);
-          mediaType = "image/url";
-        }
-
-        const currentList = getSavedAnnouncements();
-        currentList.unshift({
-          id: "ANN-" + Date.now(),
-          title,
-          category,
-          date: new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }),
-          body,
-          mediaUrl,
-          mediaType,
-          fallbackDataUrl
-        });
-
-        saveAnnouncements(currentList);
-        document.getElementById("addAnnouncementForm").reset();
-        showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสารและรูปภาพแสดงบนหน้าแรกเรียบร้อยแล้ว");
-      } catch (err) {
-        alert("เกิดข้อผิดพลาดในการเผยแพร่ประกาศ: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> เผยแพร่ประกาศ';
-      }
-    });
-
-    // เริ่มต้นโหลดข้อมูลเมื่อเปิดหน้าเว็บ (และกู้คืนสถานะล็อกอินเดิมถ้ายังไม่กดออก)
     window.addEventListener("DOMContentLoaded", () => {
       if (currentUser) {
         document.getElementById("welcomePopup").classList.remove("show");
         updateNavbarUser();
       }
-      renderAnnouncements();
+      fetchAnnouncementsFromSheet(false);
       fetchReportsFromSheet();
+
+      // ซิงค์ประกาศและสถานะเรื่องร้องเรียนอัตโนมัติทุก 8 วินาที (เฉพาะตอนเปิดหน้าแท็บอยู่)
+      setInterval(() => {
+        if (!document.hidden) {
+          fetchAnnouncementsFromSheet(false);
+          fetchReportsFromSheet();
+        }
+      }, 8000);
     });
   </script>
 </body>
