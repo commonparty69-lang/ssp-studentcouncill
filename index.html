@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ระบบสภานักเรียนโรงเรียนสตรีสมุทรปราการ | Streesmutprakan Student Council</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,8 +46,11 @@
       color: var(--ink-900);
       line-height: 1.6;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
     .top-ribbon {
@@ -70,7 +73,8 @@
     .top-ribbon a:hover { text-decoration: underline; }
 
     .navbar {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -123,6 +127,7 @@
       border: 1px solid transparent;
       transition: all 0.2s ease;
       text-decoration: none;
+      touch-action: manipulation;
     }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-teal { background: var(--teal-900); color: #FFFFFF; border-color: var(--teal-900); box-shadow: 0 3px 10px rgba(10, 77, 68, 0.18); }
@@ -188,6 +193,7 @@
       border: 1px solid rgba(201, 164, 92, 0.4);
       border-radius: var(--radius-lg);
       padding: 20px;
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
     .stats-title { font-size: 0.85rem; color: var(--gold-300); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
@@ -208,6 +214,7 @@
       box-shadow: var(--shadow-sm);
       margin-bottom: 24px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .tab-btn {
       flex: 1;
@@ -226,6 +233,7 @@
       justify-content: center;
       gap: 8px;
       transition: all 0.2s;
+      touch-action: manipulation;
     }
     .tab-btn.active { background: var(--teal-900); color: #FFFFFF; box-shadow: 0 2px 8px rgba(10, 77, 68, 0.2); }
     .tab-btn:not(.active):hover { background: var(--teal-50); color: var(--teal-900); }
@@ -256,32 +264,19 @@
     }
     .card-title { font-size: 1.15rem; font-weight: 700; color: var(--teal-900); display: flex; align-items: center; gap: 10px; }
 
-    /* Live indicator */
-    .live-badge {
+    .manual-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      color: #0F766E;
-      background: #F0FDFA;
-      border: 1px solid #CCFBF1;
+      color: var(--teal-900);
+      background: var(--teal-50);
+      border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10B981;
-      animation: pulseDot 1.6s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
-    }
 
-    /* Announcement Cards */
     .announcement-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -372,6 +367,7 @@
       position: fixed;
       inset: 0;
       background: rgba(6, 51, 45, 0.65);
+      -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -549,7 +545,7 @@
       <div class="stats-panel">
         <div class="stats-title">
           <span><i class="fas fa-chart-simple"></i> สรุปการดำเนินงานล่าสุด</span>
-          <span style="font-size: 0.72rem; opacity: 0.85;">อัปเดตอัตโนมัติ</span>
+          <span style="font-size: 0.72rem; opacity: 0.85;">กดปุ่มรีเฟรชเพื่ออัปเดต</span>
         </div>
         <div class="stats-grid">
           <div class="stat-box">
@@ -586,21 +582,21 @@
       </button>
     </nav>
 
-    <!-- 1. หน้าข่าวสารและประกาศ (อัปเดตเรียลไทม์จาก Google Sheets) -->
+    <!-- 1. หน้าข่าวสารและประกาศ (โหลดเมื่อกดปุ่มรีเฟรช) -->
     <section id="homeView" class="section-view active">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title"><i class="fas fa-bullhorn"></i> ประกาศและข่าวสารจากคณะกรรมการสภานักเรียน</h2>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="live-badge"><span class="live-dot"></span> ซิงค์เรียลไทม์</span>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="manual-badge"><i class="fas fa-circle-info"></i> โหลดเมื่อกดรีเฟรช</span>
+            <button type="button" id="btnRefreshAnn" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
               <i class="fas fa-rotate"></i> รีเฟรช
             </button>
           </div>
         </div>
         <div id="announcementsList" class="announcement-grid">
           <p style="color: var(--ink-500); grid-column: 1/-1; text-align: center; padding: 24px;">
-            <i class="fas fa-spinner fa-spin"></i> กำลังโหลดประกาศล่าสุด...
+            <i class="fas fa-spinner fa-spin"></i> กำลังโหลดประกาศ...
           </p>
         </div>
       </div>
@@ -622,7 +618,9 @@
           <button type="button" class="btn btn-teal btn-sm" onclick="filterPublicReports('ALL')">ทั้งหมด</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="filterPublicReports('รอดำเนินการ')">รอดำเนินการ</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="filterPublicReports('เสร็จสิ้นแล้ว')">เสร็จสิ้นแล้ว</button>
-          <button type="button" class="btn btn-gold-outline btn-sm" onclick="fetchReportsFromSheet()"><i class="fas fa-rotate"></i> รีเฟรชข้อมูล</button>
+          <button type="button" id="btnRefreshReportsBoard" class="btn btn-gold-outline btn-sm" onclick="fetchReportsFromSheet(true)">
+            <i class="fas fa-rotate"></i> รีเฟรชข้อมูล
+          </button>
         </div>
         <div id="publicReportsContainer"></div>
       </div>
@@ -652,7 +650,7 @@
             <label>รหัสผ่าน</label>
             <input type="password" id="loginStudentPass" placeholder="กรอกรหัสผ่านที่ตั้งไว้" required />
           </div>
-          <button type="submit" class="btn btn-teal" style="width: 100%; margin-top: 6px;">
+          <button type="submit" id="btnStudentLogin" class="btn btn-teal" style="width: 100%; margin-top: 6px;">
             <i class="fas fa-right-to-bracket"></i> เข้าสู่ระบบเพื่อแจ้งปัญหา
           </button>
         </form>
@@ -674,7 +672,7 @@
             <label>ตั้งรหัสผ่านสำหรับเข้าใช้งาน</label>
             <input type="password" id="regStudentPass" placeholder="กำหนดรหัสผ่านอย่างน้อย 4 ตัวอักษร" required />
           </div>
-          <button type="submit" class="btn btn-teal" style="width: 100%; margin-top: 6px;">
+          <button type="submit" id="btnStudentRegister" class="btn btn-teal" style="width: 100%; margin-top: 6px;">
             <i class="fas fa-user-plus"></i> ลงทะเบียนและเข้าใช้งาน
           </button>
         </form>
@@ -756,7 +754,7 @@
             <label>รหัสผ่านแอดมิน</label>
             <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่าน" required />
           </div>
-          <button type="submit" class="btn btn-teal" style="width: 100%;">
+          <button type="submit" id="btnAdminLogin" class="btn btn-teal" style="width: 100%;">
             <i class="fas fa-key"></i> เข้าสู่ระบบแอดมิน
           </button>
         </form>
@@ -781,7 +779,7 @@
         <!-- โพสต์ประกาศใหม่ -->
         <div style="background: var(--teal-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 22px;">
           <h3 style="color: var(--teal-900); font-size: 1.02rem; margin-bottom: 12px;">
-            <i class="fas fa-plus-circle"></i> เพิ่มประกาศ / ข่าวสารใหม่ (อัปเดตให้ทุกคนเห็นทันที)
+            <i class="fas fa-plus-circle"></i> เพิ่มประกาศ / ข่าวสารใหม่
           </h3>
           <form id="addAnnouncementForm">
             <div class="form-grid">
@@ -816,13 +814,13 @@
           </form>
         </div>
 
-        <!-- จัดการประกาศที่เผยแพร่อยู่ (สำหรับแอดมินลบได้ทันที) -->
+        <!-- จัดการประกาศที่เผยแพร่อยู่ -->
         <div style="margin-bottom: 24px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
             <h3 style="color: var(--teal-900); font-size: 1.02rem;">
               <i class="fas fa-bullhorn"></i> จัดการประกาศที่กำลังเผยแพร่
             </h3>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
+            <button type="button" id="btnRefreshAdminAnn" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
               <i class="fas fa-rotate"></i> รีเฟรชรายการประกาศ
             </button>
           </div>
@@ -835,8 +833,8 @@
             <h3 style="color: var(--teal-900); font-size: 1.02rem;">
               <i class="fas fa-inbox"></i> รายการเรื่องร้องเรียนทั้งหมด (เห็นข้อมูลผู้แจ้งครบถ้วน)
             </h3>
-            <button type="button" class="btn btn-gold-outline btn-sm" onclick="fetchReportsFromSheet()">
-              <i class="fas fa-rotate"></i> โหลดข้อมูลล่าสุด
+            <button type="button" id="btnRefreshAdminReports" class="btn btn-gold-outline btn-sm" onclick="fetchReportsFromSheet(true)">
+              <i class="fas fa-rotate"></i> รีเฟรชข้อมูล
             </button>
           </div>
           <div id="adminReportsContainer"></div>
@@ -873,7 +871,7 @@
                 <input type="password" id="newAdminPass" placeholder="กำหนดรหัสผ่านแอดมินใหม่" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-teal">
+            <button type="submit" id="btnAddAdmin" class="btn btn-teal">
               <i class="fas fa-user-check"></i> บันทึกแอดมินใหม่
             </button>
           </form>
@@ -893,6 +891,7 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTTtdfDo1Xi2G2Ip2n4ui3KxWRleIat68DvUf-L2PZtL6HSPMHub02-ZENVbsvZZPr/exec";
     const USER_STORAGE_KEY = "streesp_current_user";
+    const REQUEST_TIMEOUT_MS = 12000;
 
     const CORE_ADMINS = [
       { id: "41300", name: "ปภาวิน วงศ์เพชร", pass: "admin41300", role: "คณะกรรมการสภานักเรียน" },
@@ -907,20 +906,6 @@
       { id: "39399", name: "ลภัสรดา สุดแสง", pass: "admin39399", role: "คณะกรรมการสภานักเรียน" }
     ];
 
-    let currentUser = null;
-    try {
-      const savedUser = localStorage.getItem(USER_STORAGE_KEY);
-      if (savedUser) currentUser = JSON.parse(savedUser);
-    } catch (e) {
-      currentUser = null;
-    }
-
-    let allReports = [];
-    let allAnnouncements = [];
-    let deletedAnnIds = new Set(); // ป้องกันข้อมูลค้างระหว่างรอ Google Sheets อัปเดต
-    let currentFilter = "ALL";
-    let extraAdmins = [];
-
     const DEFAULT_ANNOUNCEMENTS = [
       {
         id: "ANN-DEFAULT-1",
@@ -933,29 +918,118 @@
       }
     ];
 
+    // Safe storage wrapper สำหรับ In-App Browser (เช่น Instagram WebView) ที่อาจบล็อก localStorage
+    const memoryStorage = new Map();
+    function readStorage(key) {
+      try {
+        if (window.localStorage) {
+          return window.localStorage.getItem(key);
+        }
+      } catch (e) {
+        // Fallback ไปใช้ memoryStorage
+      }
+      return memoryStorage.has(key) ? memoryStorage.get(key) : null;
+    }
+
+    function writeStorage(key, value) {
+      memoryStorage.set(key, value);
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
+        }
+      } catch (e) {
+        // ข้ามเมื่อ In-App Browser ไม่อนุญาตให้เขียน localStorage
+      }
+    }
+
+    function removeStorage(key) {
+      memoryStorage.delete(key);
+      try {
+        if (window.localStorage) {
+          window.localStorage.removeItem(key);
+        }
+      } catch (e) {
+        // ข้ามเมื่อ In-App Browser ไม่อนุญาตให้ลบ localStorage
+      }
+    }
+
+    function loadSavedUser() {
+      try {
+        const raw = readStorage(USER_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let currentUser = loadSavedUser();
+    let allReports = [];
+    let allAnnouncements = [];
+    let pendingDeletedAnnIds = new Set();
+    let currentFilter = "ALL";
+    let extraAdmins = [];
+
+    let annFetchSeq = 0;
+    let reportsFetchSeq = 0;
+    let isFetchingAnn = false;
+    let isFetchingReports = false;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeMediaUrl(url) {
+      const clean = String(url ?? "").trim();
+      if (!clean) return "";
+      if (clean.startsWith("data:image/")) return clean;
+      try {
+        const parsed = new URL(clean);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch (e) {
+        return "";
+      }
+      return "";
+    }
+
     function setCurrentUser(userObj) {
       currentUser = userObj;
       if (userObj) {
-        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
+        writeStorage(USER_STORAGE_KEY, JSON.stringify(userObj));
       } else {
-        localStorage.removeItem(USER_STORAGE_KEY);
+        removeStorage(USER_STORAGE_KEY);
+      }
+      updateNavbarUser();
+      renderAnnouncements();
+    }
+
+    function syncSessionUi() {
+      currentUser = loadSavedUser();
+      if (currentUser) {
+        document.getElementById("welcomePopup").classList.remove("show");
       }
       updateNavbarUser();
       renderAnnouncements();
     }
 
     // =========================================================================
-    // 1. จัดการลิงก์รูปภาพและย่อขนาดภาพสำหรับอัปโหลดไว + แสดงผลทันที
+    // 1. จัดการลิงก์รูปภาพและย่อขนาดภาพ
     // =========================================================================
     function normalizeDirectImageUrl(url) {
-      if (!url) return "";
-      const cleanUrl = url.trim();
-      if (cleanUrl.startsWith("data:image/")) return cleanUrl;
-      const driveMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (cleanUrl.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+      const safe = sanitizeMediaUrl(url);
+      if (!safe) return "";
+      if (safe.startsWith("data:image/")) return safe;
+      const driveMatch = safe.match(/\/d\/([a-zA-Z0-9_-]+)/) || safe.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (safe.includes("drive.google.com") && driveMatch && driveMatch[1]) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
       }
-      return cleanUrl;
+      return safe;
     }
 
     function createCompressedDataUrl(file, maxWidth = 800, quality = 0.72) {
@@ -986,23 +1060,46 @@
     }
 
     // =========================================================================
-    // 2. เชื่อมต่อ Google Apps Script (ป้องกัน Browser Cache ด้วย timestamp)
+    // 2. เชื่อมต่อ Google Apps Script พร้อม Timeout และตรวจสอบ JSON
     // =========================================================================
+    async function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const text = await response.text();
+        try {
+          return JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("รูปแบบข้อมูลที่ได้รับจากเซิร์ฟเวอร์ไม่ถูกต้อง");
+        }
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("การเชื่อมต่อใช้เวลานานเกินกำหนด กรุณาลองใหม่อีกครั้ง");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function callAppsScriptPost(payload) {
-      const res = await fetch(GOOGLE_SCRIPT_URL, {
+      return await fetchWithTimeout(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      return await res.json();
     }
 
     async function callAppsScriptGet(action) {
       const cacheBuster = Date.now();
-      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=${encodeURIComponent(action)}&_t=${cacheBuster}`, {
-        cache: "no-store"
-      });
-      return await res.json();
+      return await fetchWithTimeout(
+        `${GOOGLE_SCRIPT_URL}?action=${encodeURIComponent(action)}&_t=${cacheBuster}`,
+        { cache: "no-store" }
+      );
     }
 
     // =========================================================================
@@ -1066,16 +1163,19 @@
         return;
       }
 
+      const safeName = escapeHtml(currentUser.name);
+      const safeClass = escapeHtml(currentUser.classroom || "");
+
       if (currentUser.type === "student") {
         adminTab.style.display = "none";
         navArea.innerHTML = `
-          <span class="user-pill"><i class="fas fa-user-check"></i> ${currentUser.name} (${currentUser.classroom})</span>
+          <span class="user-pill"><i class="fas fa-user-check"></i> ${safeName} (${safeClass})</span>
           <button type="button" class="btn btn-danger btn-sm" onclick="logoutAll()">ออกจากระบบ</button>
         `;
       } else if (currentUser.type === "admin") {
         adminTab.style.display = "flex";
         navArea.innerHTML = `
-          <span class="user-pill"><i class="fas fa-shield-halved"></i> แอดมิน: ${currentUser.name}</span>
+          <span class="user-pill"><i class="fas fa-shield-halved"></i> แอดมิน: ${safeName}</span>
           <button type="button" class="btn btn-teal btn-sm" onclick="switchView('adminPanelView')">จัดการระบบ</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="logoutAll()">ออกจากระบบ</button>
         `;
@@ -1089,25 +1189,49 @@
     }
 
     // =========================================================================
-    // 5. ระบบประกาศแบบเรียลไทม์ (ซิงค์ Google Sheets + อัปเดตหน้าจอทันที)
+    // 5. ระบบประกาศ (โหลดเมื่อกดปุ่มรีเฟรชหรือเปิดหน้าครั้งแรก)
     // =========================================================================
+    function setAnnRefreshButtonsDisabled(disabled) {
+      ["btnRefreshAnn", "btnRefreshAdminAnn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    }
+
     async function fetchAnnouncementsFromSheet(showToast = false) {
+      if (isFetchingAnn) return;
+      isFetchingAnn = true;
+      setAnnRefreshButtonsDisabled(true);
+      const seq = ++annFetchSeq;
+
       try {
         const res = await callAppsScriptGet("getAnnouncements");
+        if (seq !== annFetchSeq) return;
+
         if (res.status === "success" && Array.isArray(res.data)) {
-          // กรองรายการที่แอดมินเพิ่งกดลบออกไปแล้วออก (ป้องกันข้อมูลค้างระหว่างกำลังบันทึก)
-          const cleanCloudList = res.data.filter(item => !deletedAnnIds.has(item.id));
-          allAnnouncements = cleanCloudList.length > 0 ? cleanCloudList : DEFAULT_ANNOUNCEMENTS;
+          pendingDeletedAnnIds.clear();
+          allAnnouncements = res.data.length > 0 ? res.data : DEFAULT_ANNOUNCEMENTS;
           renderAnnouncements();
           if (showToast) {
-            showSuccessPopup("อัปเดตข้อมูลแล้ว", "ดึงข้อมูลประกาศล่าสุดเรียบร้อยแล้ว");
+            showSuccessPopup("รีเฟรชข้อมูลแล้ว", "อัปเดตประกาศล่าสุดจากระบบเรียบร้อยแล้ว");
           }
+        } else {
+          throw new Error(res.message || "ไม่สามารถดึงข้อมูลประกาศได้");
         }
       } catch (err) {
+        if (seq !== annFetchSeq) return;
         console.warn("ไม่สามารถโหลดประกาศจากเซิร์ฟเวอร์ได้:", err);
         if (allAnnouncements.length === 0) {
           allAnnouncements = DEFAULT_ANNOUNCEMENTS;
-          renderAnnouncements();
+        }
+        renderAnnouncements();
+        if (showToast) {
+          alert("ไม่สามารถรีเฟรชประกาศได้: " + err.message);
+        }
+      } finally {
+        if (seq === annFetchSeq) {
+          isFetchingAnn = false;
+          setAnnRefreshButtonsDisabled(false);
         }
       }
     }
@@ -1116,33 +1240,38 @@
       const container = document.getElementById("announcementsList");
       const adminContainer = document.getElementById("adminAnnouncementsContainer");
       const isAdmin = currentUser && currentUser.type === "admin";
-      const list = allAnnouncements.length > 0 ? allAnnouncements : DEFAULT_ANNOUNCEMENTS;
 
-      container.innerHTML = list.map(ann => {
-        const safeCategory = ann.category || "ประชาสัมพันธ์";
-        const safeDate = ann.date || "";
-        const safeTitle = ann.title || "";
-        const safeBody = ann.body || "";
+      const visibleList = (allAnnouncements.length > 0 ? allAnnouncements : DEFAULT_ANNOUNCEMENTS)
+        .filter(ann => !pendingDeletedAnnIds.has(ann.id));
+
+      const displayList = visibleList.length > 0 ? visibleList : DEFAULT_ANNOUNCEMENTS;
+
+      container.innerHTML = displayList.map(ann => {
+        const safeId = escapeHtml(ann.id);
+        const safeCategory = escapeHtml(ann.category || "ประชาสัมพันธ์");
+        const safeDate = escapeHtml(ann.date || "");
+        const safeTitle = escapeHtml(ann.title || "");
+        const safeBody = escapeHtml(ann.body || "");
+
+        const primarySrc = normalizeDirectImageUrl(ann.mediaUrl) || sanitizeMediaUrl(ann.fallbackDataUrl);
+        const fallbackSrc = sanitizeMediaUrl(ann.fallbackDataUrl);
 
         let mediaHtml = "";
-        if (ann.mediaUrl || ann.fallbackDataUrl) {
-          const primarySrc = normalizeDirectImageUrl(ann.mediaUrl) || ann.fallbackDataUrl;
-          const fallbackSrc = ann.fallbackDataUrl || "";
-
-          if (!ann.mediaType || ann.mediaType.startsWith("image/")) {
+        if (primarySrc) {
+          if (!ann.mediaType || ann.mediaType.startsWith("image/") || ann.mediaType === "image/url") {
             const onErrAttr = fallbackSrc && fallbackSrc !== primarySrc
-              ? `onerror="this.onerror=null; this.src='${fallbackSrc}';"`
+              ? `onerror="this.onerror=null; this.src='${escapeHtml(fallbackSrc)}';"`
               : `onerror="this.parentElement.style.display='none';"`;
-            mediaHtml = `<div class="ann-media"><img src="${primarySrc}" alt="${safeTitle}" loading="lazy" ${onErrAttr}></div>`;
+            mediaHtml = `<div class="ann-media"><img src="${escapeHtml(primarySrc)}" alt="${safeTitle}" loading="lazy" ${onErrAttr}></div>`;
           } else if (ann.mediaType.startsWith("video/")) {
-            mediaHtml = `<div class="ann-media"><video controls src="${primarySrc}"></video></div>`;
+            mediaHtml = `<div class="ann-media"><video controls playsinline preload="metadata" src="${escapeHtml(primarySrc)}"></video></div>`;
           } else {
-            mediaHtml = `<div style="margin-top:10px;"><a href="${primarySrc}" target="_blank" class="btn btn-gold-outline btn-sm"><i class="fas fa-paperclip"></i> เปิดดูไฟล์แนบ</a></div>`;
+            mediaHtml = `<div style="margin-top:10px;"><a href="${escapeHtml(primarySrc)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm"><i class="fas fa-paperclip"></i> เปิดดูไฟล์แนบ</a></div>`;
           }
         }
 
         return `
-          <article class="ann-card" id="card-${ann.id}">
+          <article class="ann-card" id="card-${safeId}">
             <div>
               <div class="ann-meta">
                 <span class="ann-tag">${safeCategory}</span>
@@ -1154,7 +1283,7 @@
             </div>
             ${isAdmin && ann.id !== "ANN-DEFAULT-1" ? `
               <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); text-align: right;">
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${ann.id}')">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${safeId}')">
                   <i class="fas fa-trash"></i> ลบประกาศถาวร
                 </button>
               </div>
@@ -1163,19 +1292,18 @@
         `;
       }).join("");
 
-      // แสดงรายการประกาศในหน้าศูนย์จัดการแอดมินด้วย เพื่อให้แอดมินกดลบได้สะดวก
       if (adminContainer) {
-        const manageable = list.filter(a => a.id !== "ANN-DEFAULT-1");
+        const manageable = displayList.filter(a => a.id !== "ANN-DEFAULT-1");
         if (manageable.length === 0) {
           adminContainer.innerHTML = `<p style="color: var(--ink-500); font-size: 0.88rem; padding: 10px;">ยังไม่มีประกาศที่สร้างโดยแอดมิน</p>`;
         } else {
           adminContainer.innerHTML = manageable.map(ann => `
             <div class="report-item" style="align-items: center;">
               <div>
-                <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">[${ann.category}] • ${ann.date}</div>
-                <div style="font-size: 0.95rem; font-weight: 600; color: var(--ink-900);">${ann.title}</div>
+                <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">[${escapeHtml(ann.category)}] • ${escapeHtml(ann.date)}</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--ink-900);">${escapeHtml(ann.title)}</div>
               </div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${ann.id}')">
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${escapeHtml(ann.id)}')">
                 <i class="fas fa-trash"></i> ลบประกาศ
               </button>
             </div>
@@ -1184,11 +1312,11 @@
       }
     }
 
-    // ลบประกาศ: ลบออกจากหน้าจอทันที (0 วินาที) และสั่งลบใน Google Sheets ถาวร
     async function deleteAnnouncement(annId) {
       if (!confirm("ยืนยันการลบประกาศนี้ออกจากเว็บไซต์ถาวรใช่หรือไม่?")) return;
 
-      deletedAnnIds.add(annId);
+      const previousList = [...allAnnouncements];
+      pendingDeletedAnnIds.add(annId);
       allAnnouncements = allAnnouncements.filter(a => a.id !== annId);
       renderAnnouncements();
 
@@ -1198,22 +1326,30 @@
           annId: annId
         });
         if (res.status === "success") {
+          pendingDeletedAnnIds.delete(annId);
           showSuccessPopup("ลบประกาศสำเร็จ", "นำประกาศออกจากระบบถาวรเรียบร้อยแล้ว");
           await fetchAnnouncementsFromSheet(false);
         } else {
+          pendingDeletedAnnIds.delete(annId);
+          allAnnouncements = previousList;
+          renderAnnouncements();
           alert("แจ้งเตือน: " + (res.message || "ไม่สามารถลบข้อมูลบนเซิร์ฟเวอร์ได้"));
         }
       } catch (err) {
+        pendingDeletedAnnIds.delete(annId);
+        allAnnouncements = previousList;
+        renderAnnouncements();
         alert("เกิดข้อผิดพลาดในการเชื่อมต่อเพื่อลบประกาศ: " + err.message);
       }
     }
 
-    // โพสต์ประกาศใหม่: อัปโหลดรูป + แสดงผลบนหน้าเว็บทันที + บันทึกลง Google Sheets
     document.getElementById("addAnnouncementForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnPublishAnn");
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังอัปโหลดและเผยแพร่...';
+
+      const previousList = [...allAnnouncements];
 
       try {
         const title = document.getElementById("annTitleInput").value.trim();
@@ -1236,7 +1372,10 @@
 
           const base64Data = await new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = () => resolve(reader.result.split(",")[1]);
+            reader.onload = () => {
+              const parts = String(reader.result || "").split(",");
+              resolve(parts[1] || "");
+            };
             reader.onerror = reject;
             reader.readAsDataURL(file);
           });
@@ -1256,7 +1395,11 @@
             mediaUrl = fallbackDataUrl;
           }
         } else if (urlInput) {
-          mediaUrl = normalizeDirectImageUrl(urlInput);
+          const normalized = normalizeDirectImageUrl(urlInput);
+          if (!normalized) {
+            throw new Error("กรุณากรอกลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://");
+          }
+          mediaUrl = normalized;
           mediaType = "image/url";
         }
 
@@ -1271,11 +1414,9 @@
           fallbackDataUrl
         };
 
-        // 1. แสดงบนหน้าจอทันที (โพสต์ปุ๊บขึ้นปั๊บ)
         allAnnouncements = [newAnn, ...allAnnouncements.filter(a => a.id !== "ANN-DEFAULT-1")];
         renderAnnouncements();
 
-        // 2. บันทึกลง Google Sheets เพื่อให้ทุกเครื่องเห็นตรงกันแบบเรียลไทม์
         const saveRes = await callAppsScriptPost({
           action: "addAnnouncement",
           ...newAnn
@@ -1283,12 +1424,16 @@
 
         if (saveRes.status === "success") {
           document.getElementById("addAnnouncementForm").reset();
-          showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสารและรูปภาพขึ้นหน้าเว็บไซต์เรียบร้อยแล้ว");
+          showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสารและรูปภาพถูกบันทึกเรียบร้อยแล้ว");
           switchView("homeView");
         } else {
+          allAnnouncements = previousList;
+          renderAnnouncements();
           alert("ไม่สามารถบันทึกประกาศลง Google Sheets ได้: " + (saveRes.message || ""));
         }
       } catch (err) {
+        allAnnouncements = previousList;
+        renderAnnouncements();
         alert("เกิดข้อผิดพลาดในการเผยแพร่ประกาศ: " + err.message);
       } finally {
         btn.disabled = false;
@@ -1320,6 +1465,9 @@
 
     document.getElementById("studentRegisterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btnStudentRegister");
+      btn.disabled = true;
+
       const studentId = document.getElementById("regStudentId").value.trim();
       const fullName = document.getElementById("regStudentName").value.trim();
       const classroom = document.getElementById("regStudentClass").value.trim();
@@ -1342,11 +1490,16 @@
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 
     document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btnStudentLogin");
+      btn.disabled = true;
+
       const studentId = document.getElementById("loginStudentId").value.trim();
       const password = document.getElementById("loginStudentPass").value;
 
@@ -1361,6 +1514,8 @@
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -1386,7 +1541,7 @@
         if (result.status === "success") {
           document.getElementById("issueReportForm").reset();
           showSuccessPopup("ส่งเรื่องเรียบร้อยแล้ว", `รหัสอ้างอิงเรื่องของคุณคือ ${result.reportId}`);
-          await fetchReportsFromSheet();
+          await fetchReportsFromSheet(false);
           switchView("reportsBoardView");
         } else {
           alert(result.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล");
@@ -1399,16 +1554,45 @@
       }
     });
 
-    async function fetchReportsFromSheet() {
+    function setReportsRefreshButtonsDisabled(disabled) {
+      ["btnRefreshReportsBoard", "btnRefreshAdminReports"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    }
+
+    async function fetchReportsFromSheet(showToast = false) {
+      if (isFetchingReports) return;
+      isFetchingReports = true;
+      setReportsRefreshButtonsDisabled(true);
+      const seq = ++reportsFetchSeq;
+
       try {
         const res = await callAppsScriptGet("getReports");
+        if (seq !== reportsFetchSeq) return;
+
         if (res.status === "success" && Array.isArray(res.data)) {
           allReports = res.data;
+          renderReports();
+          if (showToast) {
+            showSuccessPopup("รีเฟรชข้อมูลแล้ว", "อัปเดตสถานะเรื่องร้องเรียนล่าสุดเรียบร้อยแล้ว");
+          }
+        } else {
+          throw new Error(res.message || "ไม่สามารถดึงข้อมูลเรื่องร้องเรียนได้");
         }
       } catch (err) {
+        if (seq !== reportsFetchSeq) return;
         console.warn("ไม่สามารถโหลดรายการปัญหาได้:", err);
+        renderReports();
+        if (showToast) {
+          alert("ไม่สามารถรีเฟรชรายการปัญหาได้: " + err.message);
+        }
+      } finally {
+        if (seq === reportsFetchSeq) {
+          isFetchingReports = false;
+          setReportsRefreshButtonsDisabled(false);
+        }
       }
-      renderReports();
     }
 
     function filterPublicReports(status) {
@@ -1433,22 +1617,23 @@
       } else {
         publicBox.innerHTML = filtered.map(item => {
           const isDone = item.status === "เสร็จสิ้นแล้ว";
+          const safeStatus = escapeHtml(item.status || "รอดำเนินการ");
           return `
             <div class="report-item ${isDone ? 'done' : ''}">
               <div style="flex: 1; min-width: 240px;">
                 <div style="font-size: 0.78rem; color: var(--ink-500); margin-bottom: 4px;">
-                  <strong>${item.id}</strong> • ${item.category} • สถานที่: ${item.location}
+                  <strong>${escapeHtml(item.id)}</strong> • ${escapeHtml(item.category)} • สถานที่: ${escapeHtml(item.location)}
                 </div>
                 <div style="font-size: 0.96rem; font-weight: 600; color: var(--ink-900); margin-bottom: 4px;">
-                  ${item.detail}
+                  ${escapeHtml(item.detail)}
                 </div>
                 <div style="font-size: 0.76rem; color: var(--ink-500);">
-                  วันที่แจ้ง: ${item.timestamp} | ผู้แจ้ง: <em>ปกปิดข้อมูลตามนโยบายความเป็นส่วนตัว</em>
+                  วันที่แจ้ง: ${escapeHtml(item.timestamp)} | ผู้แจ้ง: <em>ปกปิดข้อมูลตามนโยบายความเป็นส่วนตัว</em>
                 </div>
               </div>
               <div>
                 <span class="badge-status ${isDone ? 'badge-done' : 'badge-pending'}">
-                  <i class="fas ${isDone ? 'fa-circle-check' : 'fa-clock'}"></i> ${item.status}
+                  <i class="fas ${isDone ? 'fa-circle-check' : 'fa-clock'}"></i> ${safeStatus}
                 </span>
               </div>
             </div>
@@ -1462,21 +1647,23 @@
       } else {
         adminBox.innerHTML = allReports.map(item => {
           const isDone = item.status === "เสร็จสิ้นแล้ว";
+          const safeId = escapeHtml(item.id);
+          const safeStatus = escapeHtml(item.status || "รอดำเนินการ");
           return `
             <div class="report-item ${isDone ? 'done' : ''}">
               <div style="flex: 1; min-width: 260px;">
                 <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">
-                  [${item.id}] ผู้แจ้ง: ${item.studentName} (${item.studentId} • ${item.classroom})
+                  [${safeId}] ผู้แจ้ง: ${escapeHtml(item.studentName)} (${escapeHtml(item.studentId)} • ${escapeHtml(item.classroom)})
                 </div>
                 <div style="font-size: 0.82rem; color: var(--ink-500); margin: 2px 0 6px;">
-                  หมวดหมู่: ${item.category} | สถานที่: ${item.location} | เวลา: ${item.timestamp}
+                  หมวดหมู่: ${escapeHtml(item.category)} | สถานที่: ${escapeHtml(item.location)} | เวลา: ${escapeHtml(item.timestamp)}
                 </div>
-                <div style="font-size: 0.94rem; color: var(--ink-900);">${item.detail}</div>
+                <div style="font-size: 0.94rem; color: var(--ink-900);">${escapeHtml(item.detail)}</div>
               </div>
               <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <span class="badge-status ${isDone ? 'badge-done' : 'badge-pending'}">${item.status}</span>
-                ${!isDone ? `<button type="button" class="btn btn-teal btn-sm" onclick="markReportDone('${item.id}')"><i class="fas fa-check"></i> เสร็จสิ้น</button>` : ''}
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteReportItem('${item.id}')"><i class="fas fa-trash"></i> ลบ</button>
+                <span class="badge-status ${isDone ? 'badge-done' : 'badge-pending'}">${safeStatus}</span>
+                ${!isDone ? `<button type="button" class="btn btn-teal btn-sm" onclick="markReportDone('${safeId}')"><i class="fas fa-check"></i> เสร็จสิ้น</button>` : ''}
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteReportItem('${safeId}')"><i class="fas fa-trash"></i> ลบ</button>
               </div>
             </div>
           `;
@@ -1487,31 +1674,42 @@
     async function loadExtraAdmins() {
       try {
         const res = await callAppsScriptGet("getAdmins");
-        if (res.status === "success" && Array.isArray(res.data)) extraAdmins = res.data;
+        if (res.status === "success" && Array.isArray(res.data)) {
+          extraAdmins = res.data;
+        }
       } catch (e) {
-        console.warn(e);
+        console.warn("ไม่สามารถโหลดรายชื่อแอดมินเพิ่มเติมได้:", e);
       }
     }
 
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btnAdminLogin");
+      btn.disabled = true;
+
       const inputId = document.getElementById("adminIdInput").value.trim();
       const inputName = document.getElementById("adminNameInput").value.trim();
       const inputPass = document.getElementById("adminPassInput").value;
 
-      await loadExtraAdmins();
+      try {
+        await loadExtraAdmins();
 
-      const matchedCore = CORE_ADMINS.find(a => a.id === inputId && a.name === inputName && a.pass === inputPass);
-      const matchedExtra = extraAdmins.find(a => (a.studentId === inputId || a.studentId === "-") && a.fullName === inputName && a.password === inputPass);
+        const matchedCore = CORE_ADMINS.find(a => a.id === inputId && a.name === inputName && a.pass === inputPass);
+        const matchedExtra = extraAdmins.find(a => (a.studentId === inputId || a.studentId === "-") && a.fullName === inputName && a.password === inputPass);
 
-      if (matchedCore || matchedExtra) {
-        const adminData = matchedCore || matchedExtra;
-        setCurrentUser({ type: "admin", id: inputId, name: inputName, role: adminData.role });
-        showSuccessPopup("เข้าสู่ระบบแอดมินสำเร็จ", `ยินดีต้อนรับ ${inputName}`);
-        await Promise.all([fetchReportsFromSheet(), fetchAnnouncementsFromSheet(false)]);
-        switchView("adminPanelView");
-      } else {
-        alert("รหัสประจำตัว ชื่อ-นามสกุล หรือรหัสผ่านไม่ตรงกับรายชื่อคณะกรรมการ");
+        if (matchedCore || matchedExtra) {
+          const adminData = matchedCore || matchedExtra;
+          setCurrentUser({ type: "admin", id: inputId, name: inputName, role: adminData.role });
+          showSuccessPopup("เข้าสู่ระบบแอดมินสำเร็จ", `ยินดีต้อนรับ ${inputName}`);
+          await Promise.all([fetchReportsFromSheet(false), fetchAnnouncementsFromSheet(false)]);
+          switchView("adminPanelView");
+        } else {
+          alert("รหัสประจำตัว ชื่อ-นามสกุล หรือรหัสผ่านไม่ตรงกับรายชื่อคณะกรรมการ");
+        }
+      } catch (err) {
+        alert("เกิดข้อผิดพลาดในการตรวจสอบสิทธิ์: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -1520,7 +1718,9 @@
         const res = await callAppsScriptPost({ action: "completeReport", reportId });
         if (res.status === "success") {
           showSuccessPopup("อัปเดตสถานะแล้ว", `รายการ ${reportId} ดำเนินการเสร็จสิ้นแล้ว`);
-          await fetchReportsFromSheet();
+          await fetchReportsFromSheet(false);
+        } else {
+          alert(res.message || "ไม่สามารถอัปเดตสถานะได้");
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาด: " + err.message);
@@ -1533,7 +1733,9 @@
         const res = await callAppsScriptPost({ action: "deleteReport", reportId });
         if (res.status === "success") {
           showSuccessPopup("ลบรายการสำเร็จ", `ลบข้อมูล ${reportId} ออกจาก Google Sheets แล้ว`);
-          await fetchReportsFromSheet();
+          await fetchReportsFromSheet(false);
+        } else {
+          alert(res.message || "ไม่สามารถลบข้อมูลได้");
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาด: " + err.message);
@@ -1549,6 +1751,9 @@
 
     document.getElementById("addAdminForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btnAddAdmin");
+      btn.disabled = true;
+
       const role = document.getElementById("newAdminRole").value;
       const isStaff = role.includes("บุคลากร");
       const studentId = isStaff ? "-" : document.getElementById("newAdminId").value.trim();
@@ -1562,30 +1767,27 @@
           document.getElementById("addAdminForm").reset();
           toggleNewAdminFields();
           showSuccessPopup("เพิ่มแอดมินสำเร็จ", `เพิ่มสิทธิ์ให้ ${fullName} เรียบร้อยแล้ว`);
+        } else {
+          alert(res.message || "ไม่สามารถเพิ่มแอดมินได้");
         }
       } catch (err) {
         alert("เกิดข้อผิดพลาด: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 
     // =========================================================================
-    // 7. เริ่มต้นโหลดข้อมูล + ซิงค์เรียลไทม์อัตโนมัติทุก 8 วินาที
+    // 7. โหลดข้อมูลเมื่อเปิดหน้าเว็บครั้งแรกเท่านั้น และซิงค์สถานะเมื่อกลับมาจากหน้าอื่น
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
-      if (currentUser) {
-        document.getElementById("welcomePopup").classList.remove("show");
-        updateNavbarUser();
-      }
+      syncSessionUi();
       fetchAnnouncementsFromSheet(false);
-      fetchReportsFromSheet();
+      fetchReportsFromSheet(false);
+    });
 
-      // ซิงค์ประกาศและสถานะเรื่องร้องเรียนอัตโนมัติทุก 8 วินาที (เฉพาะตอนเปิดหน้าแท็บอยู่)
-      setInterval(() => {
-        if (!document.hidden) {
-          fetchAnnouncementsFromSheet(false);
-          fetchReportsFromSheet();
-        }
-      }, 8000);
+    window.addEventListener("pageshow", () => {
+      syncSessionUi();
     });
   </script>
 </body>
