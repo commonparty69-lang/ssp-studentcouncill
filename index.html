@@ -294,16 +294,27 @@
       position: relative;
     }
     .ann-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--gold-500); }
-    .ann-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--ink-500); margin-bottom: 8px; }
+    .ann-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--ink-500); margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .ann-tag { background: var(--teal-100); color: var(--teal-900); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
     .ann-card h3 { font-size: 1.05rem; color: var(--ink-900); margin-bottom: 8px; }
-    .ann-card p { font-size: 0.9rem; color: var(--ink-700); white-space: pre-line; margin-bottom: 12px; }
+    .ann-card p { font-size: 0.9rem; color: var(--ink-700); white-space: pre-line; margin-bottom: 12px; word-break: break-word; }
+
     .ann-media {
       margin-top: 8px;
       border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--teal-50);
+      position: relative;
+    }
+    .ann-media-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      position: relative;
     }
     .ann-media img, .ann-media video {
       width: 100%;
@@ -311,6 +322,110 @@
       object-fit: contain;
       display: block;
       margin: 0 auto;
+    }
+    .ann-zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(6, 51, 45, 0.82);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ann-links-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ann-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-700);
+      color: var(--teal-900);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+      word-break: break-all;
+    }
+    .ann-link-btn:hover {
+      background: var(--teal-100);
+      border-color: var(--gold-500);
+    }
+
+    /* Image Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 24, 21, 0.9);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+    .lightbox-backdrop.show { display: flex; }
+    .lightbox-content {
+      position: relative;
+      max-width: 920px;
+      max-height: 90dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78dvh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--gold-500);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+    }
+    .lightbox-bar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-300);
+      background: rgba(6, 51, 45, 0.92);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1210;
     }
 
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -454,6 +569,20 @@
 </head>
 <body>
 
+  <!-- ป็อปอัพรับชมรูปภาพขนาดใหญ่ (Lightbox) -->
+  <div id="imageLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="รับชมรูปภาพขนาดใหญ่">
+    <button type="button" id="lightboxCloseBtn" class="lightbox-close" aria-label="ปิดรูปภาพ">&times;</button>
+    <div class="lightbox-content" id="lightboxContent">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <a id="lightboxOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-hero-primary btn-sm">
+          <i class="fas fa-up-right-from-square"></i> เปิดไฟล์ต้นฉบับ
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- ป็อปอัพต้อนรับหน้าแรก -->
   <div id="welcomePopup" class="modal-backdrop show">
     <div class="modal-card" style="text-align: center;">
@@ -544,7 +673,7 @@
 
       <div class="stats-panel">
         <div class="stats-title">
-          <span><i class="fas fa-chart-simple"></i> สรุปการดำเนินงานล่าสุด</span>
+          <span><i class="fas fa-chart-simple"></i> สรุปการดำเนินงานล่าสุด (เวลา BKK)</span>
           <span style="font-size: 0.72rem; opacity: 0.85;">กดปุ่มรีเฟรชเพื่ออัปเดต</span>
         </div>
         <div class="stats-grid">
@@ -588,7 +717,7 @@
         <div class="card-header">
           <h2 class="card-title"><i class="fas fa-bullhorn"></i> ประกาศและข่าวสารจากคณะกรรมการสภานักเรียน</h2>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span class="manual-badge"><i class="fas fa-circle-info"></i> โหลดเมื่อกดรีเฟรช</span>
+            <span class="manual-badge"><i class="fas fa-circle-info"></i> โหลดเมื่อกดรีเฟรช • เวลา BKK</span>
             <button type="button" id="btnRefreshAnn" class="btn btn-ghost btn-sm" onclick="fetchAnnouncementsFromSheet(true)">
               <i class="fas fa-rotate"></i> รีเฟรช
             </button>
@@ -796,7 +925,7 @@
                 </select>
               </div>
               <div class="form-group full">
-                <label>เนื้อหาประกาศ</label>
+                <label>เนื้อหาประกาศ (สามารถใส่ลิงก์ https:// ลงในข้อความได้ ระบบจะแปลงเป็นปุ่มกดเข้าลิงก์ให้อัตโนมัติ)</label>
                 <textarea id="annBodyInput" rows="3" placeholder="รายละเอียดข่าวสาร..." required></textarea>
               </div>
               <div class="form-group">
@@ -806,6 +935,14 @@
               <div class="form-group">
                 <label>หรือวางลิงก์รูปภาพจากเว็บ (ถ้าไม่ได้เลือกไฟล์)</label>
                 <input type="url" id="annUrlInput" placeholder="https://... (รองรับลิงก์รูปภาพและ Google Drive)" />
+              </div>
+              <div class="form-group">
+                <label>ชื่อปุ่มลิงก์เพิ่มเติม (ถ้ามี)</label>
+                <input type="text" id="annLinkLabelInput" placeholder="เช่น แบบฟอร์มลงทะเบียน / ดูรายละเอียดเพิ่มเติม" />
+              </div>
+              <div class="form-group">
+                <label>ลิงก์เพิ่มเติมสำหรับให้คนชมกดเข้าไป (ถ้ามี)</label>
+                <input type="url" id="annExtraLinkInput" placeholder="https://..." />
               </div>
             </div>
             <button type="submit" id="btnPublishAnn" class="btn btn-teal">
@@ -892,6 +1029,7 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTTtdfDo1Xi2G2Ip2n4ui3KxWRleIat68DvUf-L2PZtL6HSPMHub02-ZENVbsvZZPr/exec";
     const USER_STORAGE_KEY = "streesp_current_user";
     const REQUEST_TIMEOUT_MS = 12000;
+    const BKK_TIMEZONE = "Asia/Bangkok";
 
     const CORE_ADMINS = [
       { id: "41300", name: "ปภาวิน วงศ์เพชร", pass: "admin41300", role: "คณะกรรมการสภานักเรียน" },
@@ -914,11 +1052,105 @@
         date: "ธันวาคม 2569",
         body: "นักเรียนโรงเรียนสตรีสมุทรปราการสามารถสมัครสมาชิกและยื่นเรื่องแจ้งปัญหาหรือข้อเสนอแนะได้ตลอด 24 ชั่วโมง โดยระบบจะปกปิดข้อมูลส่วนตัวของผู้แจ้งบนกระดานสาธารณะ",
         mediaUrl: "",
-        mediaType: ""
+        mediaType: "",
+        extraLink: "",
+        extraLinkLabel: ""
       }
     ];
 
-    // Safe storage wrapper สำหรับ In-App Browser (เช่น Instagram WebView) ที่อาจบล็อก localStorage
+    const THAI_MONTH_MAP = {
+      Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+      Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+    };
+
+    function parseFlexibleDate(input) {
+      if (!input) return null;
+      if (input instanceof Date) {
+        return Number.isNaN(input.getTime()) ? null : input;
+      }
+      const raw = String(input).trim();
+      if (!raw) return null;
+
+      // รองรับรูปแบบที่มีปี พ.ศ. เช่น "Tue Dec 12 2569 00:00:00 GMT+0700" หรือ "12/12/2569"
+      const engWithYearMatch = raw.match(
+        /^(?:[A-Za-z]{3}\s+)?([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+(\d{2}):(\d{2}):(\d{2})(?:\s*GMT([+-]\d{2}):?(\d{2})?)?)?/i
+      );
+      if (engWithYearMatch) {
+        const monthIdx = THAI_MONTH_MAP[engWithYearMatch[1].slice(0, 3)];
+        const day = Number(engWithYearMatch[2]);
+        let year = Number(engWithYearMatch[3]);
+        if (monthIdx !== undefined && !Number.isNaN(day) && !Number.isNaN(year)) {
+          if (year >= 2400) year -= 543;
+          const hh = Number(engWithYearMatch[4] || 0);
+          const mm = Number(engWithYearMatch[5] || 0);
+          const ss = Number(engWithYearMatch[6] || 0);
+          const offsetStr = engWithYearMatch[7] || "+07";
+          const sign = offsetStr.startsWith("-") ? -1 : 1;
+          const offsetHours = Math.abs(Number(offsetStr));
+          const offsetMinutes = Number(engWithYearMatch[8] || 0);
+          const utcMs = Date.UTC(year, monthIdx, day, hh, mm, ss) - sign * (offsetHours * 60 + offsetMinutes) * 60000;
+          const d = new Date(utcMs);
+          return Number.isNaN(d.getTime()) ? null : d;
+        }
+      }
+
+      const dmyMatch = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (dmyMatch) {
+        const day = Number(dmyMatch[1]);
+        const month = Number(dmyMatch[2]) - 1;
+        let year = Number(dmyMatch[3]);
+        if (year >= 2400) year -= 543;
+        const hh = Number(dmyMatch[4] || 0);
+        const mm = Number(dmyMatch[5] || 0);
+        const ss = Number(dmyMatch[6] || 0);
+        // ตีความวันที่/เวลาที่ไม่มี offset เป็นเวลาไทย (+07:00)
+        const utcMs = Date.UTC(year, month, day, hh, mm, ss) - 7 * 3600000;
+        const d = new Date(utcMs);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      const standard = new Date(raw);
+      return Number.isNaN(standard.getTime()) ? null : standard;
+    }
+
+    function formatBkkDate(dateInput = new Date()) {
+      const parsed = parseFlexibleDate(dateInput);
+      if (!parsed) {
+        return String(dateInput ?? "");
+      }
+      return new Intl.DateTimeFormat("th-TH", {
+        timeZone: BKK_TIMEZONE,
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(parsed);
+    }
+
+    function formatBkkTimestamp(rawValue) {
+      if (!rawValue) return "";
+      const str = String(rawValue).trim();
+      const looksLikeDate =
+        /^\d{4}-\d{2}-\d{2}/.test(str) ||
+        /^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}/.test(str) ||
+        /^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/.test(str);
+
+      if (!looksLikeDate) {
+        return str;
+      }
+      const parsed = parseFlexibleDate(str);
+      if (!parsed) {
+        return str;
+      }
+      return new Intl.DateTimeFormat("th-TH", {
+        timeZone: BKK_TIMEZONE,
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(parsed) + " น.";
+    }
+
     const memoryStorage = new Map();
     function readStorage(key) {
       try {
@@ -983,10 +1215,9 @@
         .replace(/'/g, "&#39;");
     }
 
-    function sanitizeMediaUrl(url) {
+    function sanitizeHttpUrl(url) {
       const clean = String(url ?? "").trim();
       if (!clean) return "";
-      if (clean.startsWith("data:image/")) return clean;
       try {
         const parsed = new URL(clean);
         if (parsed.protocol === "http:" || parsed.protocol === "https:") {
@@ -996,6 +1227,53 @@
         return "";
       }
       return "";
+    }
+
+    function sanitizeMediaUrl(url) {
+      const clean = String(url ?? "").trim();
+      if (!clean) return "";
+      if (clean.startsWith("data:image/")) return clean;
+      return sanitizeHttpUrl(clean);
+    }
+
+    function extractLinksFromText(text) {
+      const raw = String(text ?? "");
+      const matches = raw.match(/https?:\/\/[^\s<>"')]+/gi) || [];
+      const unique = [];
+      for (const m of matches) {
+        const cleaned = m.replace(/[.,!?;:]+$/, "");
+        const safe = sanitizeHttpUrl(cleaned);
+        if (safe && !unique.includes(safe)) {
+          unique.push(safe);
+        }
+      }
+      return unique;
+    }
+
+    function formatBodyWithLinks(text) {
+      const raw = String(text ?? "");
+      const urlRegex = /(https?:\/\/[^\s<>"')]+)/gi;
+      let result = "";
+      let lastIndex = 0;
+      let match;
+
+      while ((match = urlRegex.exec(raw)) !== null) {
+        result += escapeHtml(raw.slice(lastIndex, match.index));
+        const fullMatch = match[0];
+        const trailingMatch = fullMatch.match(/[.,!?;:]+$/);
+        const trailing = trailingMatch ? trailingMatch[0] : "";
+        const coreUrl = trailing ? fullMatch.slice(0, -trailing.length) : fullMatch;
+        const safeUrl = sanitizeHttpUrl(coreUrl);
+
+        if (safeUrl) {
+          result += `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--teal-800); font-weight: 600; text-decoration: underline;">${escapeHtml(coreUrl)}</a>${escapeHtml(trailing)}`;
+        } else {
+          result += escapeHtml(fullMatch);
+        }
+        lastIndex = urlRegex.lastIndex;
+      }
+      result += escapeHtml(raw.slice(lastIndex));
+      return result;
     }
 
     function setCurrentUser(userObj) {
@@ -1019,6 +1297,51 @@
     }
 
     // =========================================================================
+    // Lightbox รับชมรูปภาพเต็มจอ
+    // =========================================================================
+    function openImageLightbox(src, title, originalHref) {
+      const safeSrc = sanitizeMediaUrl(src);
+      if (!safeSrc) return;
+      const lightbox = document.getElementById("imageLightbox");
+      const imgEl = document.getElementById("lightboxImg");
+      const captionEl = document.getElementById("lightboxCaption");
+      const linkEl = document.getElementById("lightboxOriginalLink");
+
+      imgEl.src = safeSrc;
+      imgEl.alt = title || "รูปภาพประกาศ";
+      captionEl.textContent = title || "รูปภาพประกาศ";
+
+      const safeOrig = sanitizeHttpUrl(originalHref) || (safeSrc.startsWith("http") ? safeSrc : "");
+      if (safeOrig) {
+        linkEl.href = safeOrig;
+        linkEl.style.display = "inline-flex";
+      } else {
+        linkEl.style.display = "none";
+      }
+
+      lightbox.classList.add("show");
+    }
+
+    function closeImageLightbox() {
+      const lightbox = document.getElementById("imageLightbox");
+      const imgEl = document.getElementById("lightboxImg");
+      lightbox.classList.remove("show");
+      imgEl.src = "";
+    }
+
+    document.getElementById("lightboxCloseBtn").addEventListener("click", closeImageLightbox);
+    document.getElementById("imageLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "imageLightbox") {
+        closeImageLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeImageLightbox();
+      }
+    });
+
+    // =========================================================================
     // 1. จัดการลิงก์รูปภาพและย่อขนาดภาพ
     // =========================================================================
     function normalizeDirectImageUrl(url) {
@@ -1032,7 +1355,7 @@
       return safe;
     }
 
-    function createCompressedDataUrl(file, maxWidth = 800, quality = 0.72) {
+    function createCompressedDataUrl(file, maxWidth = 900, quality = 0.75) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (event) => {
@@ -1246,15 +1569,16 @@
 
       const displayList = visibleList.length > 0 ? visibleList : DEFAULT_ANNOUNCEMENTS;
 
-      container.innerHTML = displayList.map(ann => {
+      container.innerHTML = displayList.map((ann, idx) => {
         const safeId = escapeHtml(ann.id);
         const safeCategory = escapeHtml(ann.category || "ประชาสัมพันธ์");
-        const safeDate = escapeHtml(ann.date || "");
+        const safeDate = escapeHtml(formatBkkDate(ann.date || ""));
         const safeTitle = escapeHtml(ann.title || "");
-        const safeBody = escapeHtml(ann.body || "");
+        const formattedBodyHtml = formatBodyWithLinks(ann.body || "");
 
         const primarySrc = normalizeDirectImageUrl(ann.mediaUrl) || sanitizeMediaUrl(ann.fallbackDataUrl);
         const fallbackSrc = sanitizeMediaUrl(ann.fallbackDataUrl);
+        const origHttpLink = sanitizeHttpUrl(ann.mediaUrl);
 
         let mediaHtml = "";
         if (primarySrc) {
@@ -1262,13 +1586,52 @@
             const onErrAttr = fallbackSrc && fallbackSrc !== primarySrc
               ? `onerror="this.onerror=null; this.src='${escapeHtml(fallbackSrc)}';"`
               : `onerror="this.parentElement.style.display='none';"`;
-            mediaHtml = `<div class="ann-media"><img src="${escapeHtml(primarySrc)}" alt="${safeTitle}" loading="lazy" ${onErrAttr}></div>`;
+            mediaHtml = `
+              <div class="ann-media">
+                <button type="button" class="ann-media-img-btn" data-ann-idx="${idx}" title="กดเพื่อดูรูปขนาดใหญ่">
+                  <img src="${escapeHtml(primarySrc)}" alt="${safeTitle}" loading="lazy" ${onErrAttr}>
+                  <span class="ann-zoom-hint"><i class="fas fa-magnifying-glass-plus"></i> กดดูรูปใหญ่</span>
+                </button>
+              </div>
+            `;
           } else if (ann.mediaType.startsWith("video/")) {
             mediaHtml = `<div class="ann-media"><video controls playsinline preload="metadata" src="${escapeHtml(primarySrc)}"></video></div>`;
           } else {
             mediaHtml = `<div style="margin-top:10px;"><a href="${escapeHtml(primarySrc)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm"><i class="fas fa-paperclip"></i> เปิดดูไฟล์แนบ</a></div>`;
           }
         }
+
+        // รวบรวมลิงก์ทั้งหมด (จากช่องลิงก์เพิ่มเติม และลิงก์ที่อยู่ในเนื้อหา)
+        const linkButtons = [];
+        const safeExtraLink = sanitizeHttpUrl(ann.extraLink);
+        if (safeExtraLink) {
+          const customLabel = String(ann.extraLinkLabel || "").trim();
+          linkButtons.push({
+            url: safeExtraLink,
+            label: customLabel || "เปิดลิงก์ที่แนบไว้"
+          });
+        }
+        const inlineLinks = extractLinksFromText(ann.body || "");
+        inlineLinks.forEach((u, lIdx) => {
+          if (!linkButtons.some(btn => btn.url === u)) {
+            linkButtons.push({
+              url: u,
+              label: inlineLinks.length > 1 ? `เปิดลิงก์ที่ ${lIdx + 1}` : "เปิดลิงก์ในประกาศ"
+            });
+          }
+        });
+        if (origHttpLink && (!ann.mediaType || ann.mediaType === "image/url") && !linkButtons.some(btn => btn.url === origHttpLink)) {
+          // ไม่ซ้ำกับปุ่มรูปภาพหลัก
+        }
+
+        const linksHtml = linkButtons.length > 0
+          ? `<div class="ann-links-box">${linkButtons.map(b => `
+              <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="ann-link-btn">
+                <span><i class="fas fa-link"></i> ${escapeHtml(b.label)}</span>
+                <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.78rem; color: var(--teal-700);"></i>
+              </a>
+            `).join("")}</div>`
+          : "";
 
         return `
           <article class="ann-card" id="card-${safeId}">
@@ -1278,8 +1641,9 @@
                 <span>${safeDate}</span>
               </div>
               <h3>${safeTitle}</h3>
-              <p>${safeBody}</p>
+              <p>${formattedBodyHtml}</p>
               ${mediaHtml}
+              ${linksHtml}
             </div>
             ${isAdmin && ann.id !== "ANN-DEFAULT-1" ? `
               <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); text-align: right;">
@@ -1292,6 +1656,18 @@
         `;
       }).join("");
 
+      // ผูก event คลิกเปิด Lightbox สำหรับแต่ละรูป
+      container.querySelectorAll(".ann-media-img-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.annIdx);
+          const ann = displayList[idx];
+          if (!ann) return;
+          const imgNode = btn.querySelector("img");
+          const currentSrc = (imgNode && imgNode.currentSrc) || normalizeDirectImageUrl(ann.mediaUrl) || sanitizeMediaUrl(ann.fallbackDataUrl);
+          openImageLightbox(currentSrc, ann.title || "รูปภาพประกาศ", ann.mediaUrl);
+        });
+      });
+
       if (adminContainer) {
         const manageable = displayList.filter(a => a.id !== "ANN-DEFAULT-1");
         if (manageable.length === 0) {
@@ -1300,7 +1676,7 @@
           adminContainer.innerHTML = manageable.map(ann => `
             <div class="report-item" style="align-items: center;">
               <div>
-                <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">[${escapeHtml(ann.category)}] • ${escapeHtml(ann.date)}</div>
+                <div style="font-size: 0.8rem; color: var(--teal-900); font-weight: 600;">[${escapeHtml(ann.category)}] • ${escapeHtml(formatBkkDate(ann.date))}</div>
                 <div style="font-size: 0.95rem; font-weight: 600; color: var(--ink-900);">${escapeHtml(ann.title)}</div>
               </div>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${escapeHtml(ann.id)}')">
@@ -1357,6 +1733,16 @@
         const body = document.getElementById("annBodyInput").value.trim();
         const fileInput = document.getElementById("annFileInput");
         const urlInput = document.getElementById("annUrlInput").value.trim();
+        const extraLinkRaw = document.getElementById("annExtraLinkInput").value.trim();
+        const extraLinkLabel = document.getElementById("annLinkLabelInput").value.trim();
+
+        let extraLink = "";
+        if (extraLinkRaw) {
+          extraLink = sanitizeHttpUrl(extraLinkRaw);
+          if (!extraLink) {
+            throw new Error("กรุณากรอกลิงก์เพิ่มเติมที่ขึ้นต้นด้วย http:// หรือ https://");
+          }
+        }
 
         let mediaUrl = "";
         let mediaType = "";
@@ -1367,7 +1753,7 @@
           mediaType = file.type;
 
           if (file.type.startsWith("image/")) {
-            fallbackDataUrl = await createCompressedDataUrl(file, 850, 0.72);
+            fallbackDataUrl = await createCompressedDataUrl(file, 900, 0.75);
           }
 
           const base64Data = await new Promise((resolve, reject) => {
@@ -1397,7 +1783,7 @@
         } else if (urlInput) {
           const normalized = normalizeDirectImageUrl(urlInput);
           if (!normalized) {
-            throw new Error("กรุณากรอกลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://");
+            throw new Error("กรุณากรอกลิงก์รูปภาพที่ขึ้นต้นด้วย http:// หรือ https://");
           }
           mediaUrl = normalized;
           mediaType = "image/url";
@@ -1407,11 +1793,13 @@
           id: "ANN-" + Date.now(),
           title,
           category,
-          date: new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }),
+          date: formatBkkDate(new Date()),
           body,
           mediaUrl,
           mediaType,
-          fallbackDataUrl
+          fallbackDataUrl,
+          extraLink,
+          extraLinkLabel
         };
 
         allAnnouncements = [newAnn, ...allAnnouncements.filter(a => a.id !== "ANN-DEFAULT-1")];
@@ -1424,7 +1812,7 @@
 
         if (saveRes.status === "success") {
           document.getElementById("addAnnouncementForm").reset();
-          showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสารและรูปภาพถูกบันทึกเรียบร้อยแล้ว");
+          showSuccessPopup("เผยแพร่ประกาศสำเร็จ", "ข่าวสาร รูปภาพ และลิงก์ถูกบันทึกเรียบร้อยแล้ว");
           switchView("homeView");
         } else {
           allAnnouncements = previousList;
@@ -1618,6 +2006,7 @@
         publicBox.innerHTML = filtered.map(item => {
           const isDone = item.status === "เสร็จสิ้นแล้ว";
           const safeStatus = escapeHtml(item.status || "รอดำเนินการ");
+          const safeTime = escapeHtml(formatBkkTimestamp(item.timestamp));
           return `
             <div class="report-item ${isDone ? 'done' : ''}">
               <div style="flex: 1; min-width: 240px;">
@@ -1628,7 +2017,7 @@
                   ${escapeHtml(item.detail)}
                 </div>
                 <div style="font-size: 0.76rem; color: var(--ink-500);">
-                  วันที่แจ้ง: ${escapeHtml(item.timestamp)} | ผู้แจ้ง: <em>ปกปิดข้อมูลตามนโยบายความเป็นส่วนตัว</em>
+                  วันที่แจ้ง (BKK): ${safeTime} | ผู้แจ้ง: <em>ปกปิดข้อมูลตามนโยบายความเป็นส่วนตัว</em>
                 </div>
               </div>
               <div>
@@ -1649,6 +2038,7 @@
           const isDone = item.status === "เสร็จสิ้นแล้ว";
           const safeId = escapeHtml(item.id);
           const safeStatus = escapeHtml(item.status || "รอดำเนินการ");
+          const safeTime = escapeHtml(formatBkkTimestamp(item.timestamp));
           return `
             <div class="report-item ${isDone ? 'done' : ''}">
               <div style="flex: 1; min-width: 260px;">
@@ -1656,7 +2046,7 @@
                   [${safeId}] ผู้แจ้ง: ${escapeHtml(item.studentName)} (${escapeHtml(item.studentId)} • ${escapeHtml(item.classroom)})
                 </div>
                 <div style="font-size: 0.82rem; color: var(--ink-500); margin: 2px 0 6px;">
-                  หมวดหมู่: ${escapeHtml(item.category)} | สถานที่: ${escapeHtml(item.location)} | เวลา: ${escapeHtml(item.timestamp)}
+                  หมวดหมู่: ${escapeHtml(item.category)} | สถานที่: ${escapeHtml(item.location)} | เวลา (BKK): ${safeTime}
                 </div>
                 <div style="font-size: 0.94rem; color: var(--ink-900);">${escapeHtml(item.detail)}</div>
               </div>
